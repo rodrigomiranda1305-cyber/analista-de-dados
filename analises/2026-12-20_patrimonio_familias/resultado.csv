@@ -1,0 +1,8 @@
+ordem,faixa,pct_familias,qtd_familias,pct_do_patrimonio,patrimonio_minimo_familia,patrimonio_medio_familia,adultos_por_familia
+0,todas as familias,100.0,77330000.0,100.0,-885000.0,463000.0,2.01
+1,metade mais pobre,50.0,38665000.0,2.1,-885000.0,19000.0,2.01
+2,meio (40%),40.0,30932000.0,26.7,106000.0,309000.0,2.01
+3,10% mais ricas,10.0,7733000.0,71.2,842000.0,3296000.0,2.01
+4,1% mais ricas,1.0,773300.0,38.4,4379000.0,17768000.0,2.01
+5,"0,1% mais ricas",0.1,77330.0,20.4,23782000.0,94280000.0,2.01
+6,familia do meio (mediana),,,0.2,106000.0,108000.0,2.01

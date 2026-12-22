@@ -1,0 +1,22 @@
+grupo,faixa,de,ate,pct_do_grupo,familias
+Metade mais pobre,deve mais do que tem,-inf,0,20.7648,8028704
+Metade mais pobre,R$ 0 a 10 mil,0,10000.0,8.9065,3443683
+Metade mais pobre,R$ 10 a 30 mil,10000.0,30000.0,24.709,9553746
+Metade mais pobre,R$ 30 a 60 mil,30000.0,60000.0,21.7664,8415991
+Metade mais pobre,R$ 60 a 106 mil,60000.0,inf,23.8533,9222875
+40% do meio,R$ 106 a 200 mil,0,200000.0,37.9936,11752179
+40% do meio,R$ 200 a 300 mil,200000.0,300000.0,22.0173,6810384
+40% do meio,R$ 300 a 500 mil,300000.0,500000.0,22.9027,7084276
+40% do meio,R$ 500 a 842 mil,500000.0,inf,17.0864,5285160
+Ricas (9%),R$ 842 mil a 1 milhão,0,1000000.0,19.7533,1374772
+Ricas (9%),"R$ 1 a 1,5 milhão",1000000.0,1500000.0,36.2538,2523155
+Ricas (9%),"R$ 1,5 a 2 milhões",1500000.0,2000000.0,17.2633,1201471
+Ricas (9%),R$ 2 a 3 milhões,2000000.0,3000000.0,14.9884,1043149
+Ricas (9%),"R$ 3 a 4,4 milhões",3000000.0,inf,11.7412,817154
+1% mais ricas,"R$ 4,4 a 10 milhões",0,10000000.0,62.2388,481293
+1% mais ricas,R$ 10 a 25 milhões,10000000.0,25000000.0,28.0505,216915
+1% mais ricas,R$ 25 a 50 milhões,25000000.0,50000000.0,5.499,42524
+1% mais ricas,R$ 50 a 100 milhões,50000000.0,100000000.0,2.806,21698
+1% mais ricas,R$ 100 milhões a 1 bilhão,100000000.0,1000000000.0,1.2776,9880
+1% mais ricas,mais de R$ 1 bilhão,1000000000.0,inf,0.1281,990
+1% mais ricas,"mais de US$ 1 bilhão (R$ 5,4 bi)",5400000000.0,inf,0.0068,52

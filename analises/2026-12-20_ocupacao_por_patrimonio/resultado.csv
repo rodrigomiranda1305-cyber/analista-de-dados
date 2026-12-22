@@ -1,0 +1,37 @@
+grupo,categoria,pessoas,pct_do_grupo,fonte
+Metade mais pobre,sem trabalho ou não informado,15650000,20.2,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,CLT (empregado de empresa),14450000,18.6,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,aposentado ou pensionista,12730000,16.4,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,empregado sem carteira,10590000,13.7,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,"sem trabalho, família no Bolsa Família",9050000,11.7,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,autônomo informal (sem CNPJ),7870000,10.2,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,servidor público ou militar,2970000,3.8,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,produtor rural,2010000,2.6,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,"autônomo, MEI ou profissional liberal",1410000,1.8,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,empresário (dono de empresa),580000,0.7,PNAD 2024 (ibge_pnadc_pessoas)
+Metade mais pobre,vive de renda ou herança,180000,0.2,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,CLT (empregado de empresa),20010000,32.3,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,aposentado ou pensionista,11000000,17.7,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,autônomo informal (sem CNPJ),6570000,10.6,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,servidor público ou militar,6300000,10.2,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,empregado sem carteira,5950000,9.6,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,sem trabalho ou não informado,5070000,8.2,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,"autônomo, MEI ou profissional liberal",3430000,5.5,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,empresário (dono de empresa),1880000,3.0,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,produtor rural,1200000,1.9,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,"sem trabalho, família no Bolsa Família",290000,0.5,PNAD 2024 (ibge_pnadc_pessoas)
+40% do meio,vive de renda ou herança,280000,0.5,PNAD 2024 (ibge_pnadc_pessoas)
+Ricas (9%),CLT (empregado de empresa),4314387,30.8,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),aposentado ou pensionista,2624950,18.8,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),empresário (dono de empresa),2324730,16.6,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),servidor público ou militar,2239709,16.0,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),"autônomo, MEI ou profissional liberal",1367506,9.8,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),sem trabalho ou não informado,890664,6.4,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+Ricas (9%),vive de renda ou herança,226935,1.6,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,empresário (dono de empresa),512655,33.0,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,aposentado ou pensionista,302351,19.5,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,CLT (empregado de empresa),272537,17.5,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,"autônomo, MEI ou profissional liberal",167412,10.8,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,servidor público ou militar,160278,10.3,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,sem trabalho ou não informado,82494,5.3,"IRPF 2025, ano 2024 (receita_painel_irpf)"
+1% mais ricas,vive de renda ou herança,56594,3.6,"IRPF 2025, ano 2024 (receita_painel_irpf)"

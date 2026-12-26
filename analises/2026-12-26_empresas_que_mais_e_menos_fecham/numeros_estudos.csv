@@ -1,0 +1,18 @@
+grupo,o_que_mede,valor,valor_2,unidade,ano,fonte,link
+dono,Fez curso de gestão com a empresa aberta,34,51,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Investia em treinar equipe e sócios,52,69,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Negociou prazo ou conseguiu empréstimo,23,39,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Abriu por oportunidade ou sonho próprio,49,59,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Controlava de perto receita e despesa,65,74,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Já tinha experiência no ramo,64,71,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Tinha produto ou serviço diferente,24,31,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+dono,Estava desempregado antes de abrir,30,21,de cada 100 (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+planejamento,Tempo de planejamento antes de abrir,8,11,meses (fechou / seguia aberta),2016,Sebrae,https://moneytimes.com.br/uploads/2017/07/sobrevivencia-das-empresas-no-brasil-102016.pdf
+motivo,Sobrevivência de quem abriu por necessidade / por oportunidade,28,58,de cada 100,2020,Sebrae,https://agenciasebrae.com.br/brasil-empreendedor/tres-em-cada-10-mei-fecham-as-portas-em-ate-cinco-anos-de-atividade-no-brasil/
+motivo,Fecharam por falta de capital de giro / por falta de vendas,22,20,de cada 100 que fecharam,2020,Sebrae,https://agenciasebrae.com.br/brasil-empreendedor/tres-em-cada-10-mei-fecham-as-portas-em-ate-cinco-anos-de-atividade-no-brasil/
+cnpj,CNPJ ainda aberto 5 anos depois: MEI / micro e pequena empresa,41.5,76.0,de cada 100,2021 a 2025,Sebrae com dados da Receita Federal,https://datasebrae.com.br/wp-content/uploads/2026/03/Relatorio-tecnico-Sobrevivencia-das-empresas-mercantis-brasileiras-2021-2025.pdf
+cnpj,CNPJ ainda aberto 5 anos depois (micro e pequena): comércio / construção,74.3,81.0,de cada 100,2021 a 2025,Sebrae com dados da Receita Federal,https://datasebrae.com.br/wp-content/uploads/2026/03/Relatorio-tecnico-Sobrevivencia-das-empresas-mercantis-brasileiras-2021-2025.pdf
+morte,"Empresas que ""morreram"": encerraram de fato / só ficaram sem empregado",28.2,71.8,de cada 100 mortes,2020,"IBGE, Demografia das Empresas 2022",https://biblioteca.ibge.gov.br/visualizacao/livros/liv102143.pdf
+juros,Juros médios para empresas: Brasil (crédito livre) / zona do euro (empréstimo até 250 mil euros),25.08,4.46,% ao ano,out/2026,Banco Central (série 20718) e Banco Central Europeu,https://dadosabertos.bcb.gov.br/dataset/20718-taxa-media-de-juros-das-operacoes-de-credito-com-recursos-livres---pessoas-juridicas---total
+franquia,Franquias: unidades encerradas no ano / repassadas a outro dono,6.4,4.0,de cada 100 unidades,2025,ABF (401 entrevistas),https://www.abf.com.br/wp-content/uploads/2026/03/Desempenho_do_Franchising_Brasileiro_4Tri_2025.pdf
+restaurante,Bares e restaurantes: com lucro / com prejuízo no mês,42,20,de cada 100,jul/2026,Abrasel,https://eshoje.com.br/economia/2026/09/42-dos-bares-restaurantes/

@@ -1,0 +1,263 @@
+indicador,cod_pais,pais,nota,lugar,participantes
+pisa_ciencias,SGP,Singapura,560.0,1,88
+pisa_ciencias,MAC,Macau,541.0,2,88
+pisa_ciencias,TWN,Taiwan,540.0,3,88
+pisa_ciencias,JPN,Japão,538.0,4,88
+pisa_ciencias,EST,Estônia,527.0,5,88
+pisa_ciencias,KOR,Coreia do Sul,526.0,6,88
+pisa_ciencias,GBR,Reino Unido,511.0,7,88
+pisa_ciencias,CAN,Canadá,510.0,8,88
+pisa_ciencias,NZL,Nova Zelândia,509.0,9,88
+pisa_ciencias,AUS,Austrália,509.0,10,88
+pisa_ciencias,FIN,Finlândia,504.0,11,88
+pisa_ciencias,USA,Estados Unidos,502.0,12,88
+pisa_ciencias,CHE,Suíça,501.0,13,88
+pisa_ciencias,IRL,Irlanda,500.0,14,88
+pisa_ciencias,AUT,Áustria,497.0,15,88
+pisa_ciencias,HKG,Hong Kong,496.0,16,88
+pisa_ciencias,POL,Polônia,495.0,17,88
+pisa_ciencias,TUR,Turquia,494.0,18,88
+pisa_ciencias,CZE,República Tcheca,490.0,19,88
+pisa_ciencias,BEL,Bélgica,490.0,20,88
+pisa_ciencias,LTU,Lituânia,488.0,21,88
+pisa_ciencias,DEU,Alemanha,486.0,22,88
+pisa_ciencias,NLD,Países Baixos,485.0,23,88
+pisa_ciencias,SWE,Suécia,485.0,24,88
+pisa_ciencias,SVN,Eslovênia,484.0,25,88
+pisa_ciencias,FRA,França,483.0,26,88
+pisa_ciencias,ITA,Itália,483.0,27,88
+pisa_ciencias,OECD_MEMBERS,OECD countries,482.0,28,88
+pisa_ciencias,PRT,Portugal,482.0,29,88
+pisa_ciencias,HUN,Hungria,480.0,30,88
+pisa_ciencias,DNK,Dinamarca,478.0,31,88
+pisa_ciencias,ESP,Espanha,477.0,32,88
+pisa_ciencias,HRV,Croácia,476.0,33,88
+pisa_ciencias,SVK,Eslováquia,475.0,34,88
+pisa_ciencias,LUX,Luxemburgo,474.0,35,88
+pisa_ciencias,NOR,Noruega,470.0,36,88
+pisa_ciencias,LVA,Letônia,468.0,37,88
+pisa_ciencias,ARE,E.A.U.,458.0,38,88
+pisa_ciencias,VNM,Vietnã,457.0,39,88
+pisa_ciencias,MLT,Malta,453.0,40,88
+pisa_ciencias,UKR,Ucrânia,448.0,41,88
+pisa_ciencias,URY,Uruguai,445.0,42,88
+pisa_ciencias,CHL,Chile,442.0,43,88
+pisa_ciencias,ISR,Israel,442.0,44,88
+pisa_ciencias,ISL,Islândia,441.0,45,88
+pisa_ciencias,BRN,Brunei,439.0,46,88
+pisa_ciencias,MUS,Maurício,438.0,47,88
+pisa_ciencias,UZB,Uzbequistão,438.0,48,88
+pisa_ciencias,MNE,Montenegro,435.0,49,88
+pisa_ciencias,ALB,Albânia,435.0,50,88
+pisa_ciencias,QAT,Qatar,434.0,51,88
+pisa_ciencias,GRC,Grécia,434.0,52,88
+pisa_ciencias,THA,Tailândia,432.0,53,88
+pisa_ciencias,SRB,Sérvia,429.0,54,88
+pisa_ciencias,ROU,Romênia,425.0,55,88
+pisa_ciencias,MNG,Mongólia,424.0,56,88
+pisa_ciencias,CRI,Costa Rica,424.0,57,88
+pisa_ciencias,GEO,Geórgia,422.0,58,88
+pisa_ciencias,MDA,Moldova,422.0,59,88
+pisa_ciencias,BGR,Bulgária,421.0,60,88
+pisa_ciencias,KAZ,Cazaquistão,420.0,61,88
+pisa_ciencias,MYS,Malásia,419.0,62,88
+pisa_ciencias,COL,Colômbia,414.0,63,88
+pisa_ciencias,MEX,México,414.0,64,88
+pisa_ciencias,SAU,Arábia Saudita,413.0,65,88
+pisa_ciencias,CYP,Chipre,411.0,66,88
+pisa_ciencias,AZE,Azerbaijão,409.0,67,88
+pisa_ciencias,BRA,Brasil,409.0,68,88
+pisa_ciencias,JOR,Jordânia,407.0,69,88
+pisa_ciencias,PER,Peru,406.0,70,88
+pisa_ciencias,ECU,Equador,393.0,71,88
+pisa_ciencias,ARG,Argentina,393.0,72,88
+pisa_ciencias,IDN,Indonésia,389.0,73,88
+pisa_ciencias,SLV,El Salvador,385.0,74,88
+pisa_ciencias,KHM,Camboja,382.0,75,88
+pisa_ciencias,MKD,Macedônia do Norte,378.0,76,88
+pisa_ciencias,PHL,Filipinas,373.0,77,88
+pisa_ciencias,LBN,Líbano,372.0,78,88
+pisa_ciencias,ARM,Armênia,369.0,79,88
+pisa_ciencias,KGZ,Quirguistão,363.0,80,88
+pisa_ciencias,DOM,República Dominicana,361.0,81,88
+pisa_ciencias,PSE,Autoridade Palestina,359.0,82,88
+pisa_ciencias,MAR,Marrocos,358.0,83,88
+pisa_ciencias,PRY,Paraguai,355.0,84,88
+pisa_ciencias,GTM,Guatemala,351.0,85,88
+pisa_ciencias,ZMB,Zâmbia,337.0,86,88
+pisa_ciencias,KEN,Quênia,335.0,87,88
+pisa_ciencias,RWA,Ruanda,317.0,88,88
+pisa_leitura,SGP,Singapura,535.0,1,87
+pisa_leitura,TWN,Taiwan,508.0,2,87
+pisa_leitura,JPN,Japão,503.0,3,87
+pisa_leitura,MAC,Macau,501.0,4,87
+pisa_leitura,KOR,Coreia do Sul,501.0,5,87
+pisa_leitura,IRL,Irlanda,500.0,6,87
+pisa_leitura,EST,Estônia,499.0,7,87
+pisa_leitura,NZL,Nova Zelândia,497.0,8,87
+pisa_leitura,GBR,Reino Unido,494.0,9,87
+pisa_leitura,AUS,Austrália,491.0,10,87
+pisa_leitura,CAN,Canadá,490.0,11,87
+pisa_leitura,USA,Estados Unidos,490.0,12,87
+pisa_leitura,POL,Polônia,482.0,13,87
+pisa_leitura,HKG,Hong Kong,480.0,14,87
+pisa_leitura,FIN,Finlândia,474.0,15,87
+pisa_leitura,ITA,Itália,474.0,16,87
+pisa_leitura,TUR,Turquia,472.0,17,87
+pisa_leitura,CHE,Suíça,470.0,18,87
+pisa_leitura,CZE,República Tcheca,468.0,19,87
+pisa_leitura,AUT,Áustria,467.0,20,87
+pisa_leitura,SWE,Suécia,466.0,21,87
+pisa_leitura,BEL,Bélgica,466.0,22,87
+pisa_leitura,DEU,Alemanha,465.0,23,87
+pisa_leitura,LTU,Lituânia,464.0,24,87
+pisa_leitura,PRT,Portugal,462.0,25,87
+pisa_leitura,OECD_MEMBERS,OECD countries,461.0,26,87
+pisa_leitura,DNK,Dinamarca,460.0,27,87
+pisa_leitura,FRA,França,456.0,28,87
+pisa_leitura,HRV,Croácia,453.0,29,87
+pisa_leitura,NOR,Noruega,453.0,30,87
+pisa_leitura,HUN,Hungria,452.0,31,87
+pisa_leitura,ESP,Espanha,451.0,32,87
+pisa_leitura,SVK,Eslováquia,448.0,33,87
+pisa_leitura,SVN,Eslovênia,445.0,34,87
+pisa_leitura,LUX,Luxemburgo,443.0,35,87
+pisa_leitura,NLD,Países Baixos,441.0,36,87
+pisa_leitura,ISR,Israel,436.0,37,87
+pisa_leitura,CHL,Chile,436.0,38,87
+pisa_leitura,ARE,E.A.U.,433.0,39,87
+pisa_leitura,LVA,Letônia,430.0,40,87
+pisa_leitura,BRN,Brunei,426.0,41,87
+pisa_leitura,URY,Uruguai,423.0,42,87
+pisa_leitura,GRC,Grécia,423.0,43,87
+pisa_leitura,ISL,Islândia,422.0,44,87
+pisa_leitura,UKR,Ucrânia,418.0,45,87
+pisa_leitura,MNE,Montenegro,418.0,46,87
+pisa_leitura,QAT,Qatar,418.0,47,87
+pisa_leitura,CRI,Costa Rica,416.0,48,87
+pisa_leitura,MLT,Malta,415.0,49,87
+pisa_leitura,SRB,Sérvia,415.0,50,87
+pisa_leitura,ROU,Romênia,413.0,51,87
+pisa_leitura,BRA,Brasil,408.0,52,87
+pisa_leitura,MEX,México,408.0,53,87
+pisa_leitura,ALB,Albânia,408.0,54,87
+pisa_leitura,MUS,Maurício,405.0,55,87
+pisa_leitura,MDA,Moldova,404.0,56,87
+pisa_leitura,COL,Colômbia,399.0,57,87
+pisa_leitura,MYS,Malásia,393.0,58,87
+pisa_leitura,THA,Tailândia,392.0,59,87
+pisa_leitura,VNM,Vietnã,392.0,60,87
+pisa_leitura,PER,Peru,390.0,61,87
+pisa_leitura,ARG,Argentina,389.0,62,87
+pisa_leitura,SAU,Arábia Saudita,387.0,63,87
+pisa_leitura,BGR,Bulgária,387.0,64,87
+pisa_leitura,ECU,Equador,385.0,65,87
+pisa_leitura,KAZ,Cazaquistão,385.0,66,87
+pisa_leitura,GEO,Geórgia,384.0,67,87
+pisa_leitura,CYP,Chipre,379.0,68,87
+pisa_leitura,MNG,Mongólia,374.0,69,87
+pisa_leitura,AZE,Azerbaijão,374.0,70,87
+pisa_leitura,PHL,Filipinas,367.0,71,87
+pisa_leitura,SLV,El Salvador,366.0,72,87
+pisa_leitura,IDN,Indonésia,365.0,73,87
+pisa_leitura,JOR,Jordânia,363.0,74,87
+pisa_leitura,MKD,Macedônia do Norte,357.0,75,87
+pisa_leitura,PRY,Paraguai,352.0,76,87
+pisa_leitura,PSE,Autoridade Palestina,350.0,77,87
+pisa_leitura,ARM,Armênia,348.0,78,87
+pisa_leitura,KHM,Camboja,347.0,79,87
+pisa_leitura,DOM,República Dominicana,346.0,80,87
+pisa_leitura,KGZ,Quirguistão,344.0,81,87
+pisa_leitura,GTM,Guatemala,337.0,82,87
+pisa_leitura,LBN,Líbano,331.0,83,87
+pisa_leitura,ZMB,Zâmbia,325.0,84,87
+pisa_leitura,MAR,Marrocos,321.0,85,87
+pisa_leitura,KEN,Quênia,320.0,86,87
+pisa_leitura,RWA,Ruanda,301.0,87,87
+pisa_matematica,SGP,Singapura,563.0,1,87
+pisa_matematica,MAC,Macau,549.0,2,87
+pisa_matematica,TWN,Taiwan,546.0,3,87
+pisa_matematica,JPN,Japão,525.0,4,87
+pisa_matematica,KOR,Coreia do Sul,522.0,5,87
+pisa_matematica,HKG,Hong Kong,522.0,6,87
+pisa_matematica,EST,Estônia,508.0,7,87
+pisa_matematica,CHE,Suíça,499.0,8,87
+pisa_matematica,GBR,Reino Unido,488.0,9,87
+pisa_matematica,CAN,Canadá,485.0,10,87
+pisa_matematica,POL,Polônia,484.0,11,87
+pisa_matematica,NLD,Países Baixos,483.0,12,87
+pisa_matematica,IRL,Irlanda,480.0,13,87
+pisa_matematica,BEL,Bélgica,480.0,14,87
+pisa_matematica,NZL,Nova Zelândia,480.0,15,87
+pisa_matematica,AUS,Austrália,478.0,16,87
+pisa_matematica,AUT,Áustria,477.0,17,87
+pisa_matematica,CZE,República Tcheca,477.0,18,87
+pisa_matematica,DNK,Dinamarca,471.0,19,87
+pisa_matematica,LTU,Lituânia,470.0,20,87
+pisa_matematica,FIN,Finlândia,469.0,22,87
+pisa_matematica,SVK,Eslováquia,469.0,21,87
+pisa_matematica,ITA,Itália,468.0,23,87
+pisa_matematica,SWE,Suécia,464.0,24,87
+pisa_matematica,DEU,Alemanha,464.0,25,87
+pisa_matematica,OECD_MEMBERS,OECD countries,463.0,26,87
+pisa_matematica,USA,Estados Unidos,463.0,27,87
+pisa_matematica,TUR,Turquia,462.0,28,87
+pisa_matematica,LVA,Letônia,460.0,29,87
+pisa_matematica,PRT,Portugal,460.0,30,87
+pisa_matematica,SVN,Eslovênia,460.0,31,87
+pisa_matematica,HUN,Hungria,459.0,32,87
+pisa_matematica,LUX,Luxemburgo,458.0,33,87
+pisa_matematica,FRA,França,458.0,34,87
+pisa_matematica,ESP,Espanha,457.0,35,87
+pisa_matematica,HRV,Croácia,455.0,36,87
+pisa_matematica,ARE,E.A.U.,453.0,37,87
+pisa_matematica,NOR,Noruega,452.0,38,87
+pisa_matematica,ISL,Islândia,450.0,39,87
+pisa_matematica,VNM,Vietnã,443.0,40,87
+pisa_matematica,MLT,Malta,439.0,41,87
+pisa_matematica,BRN,Brunei,435.0,42,87
+pisa_matematica,ALB,Albânia,433.0,44,87
+pisa_matematica,ISR,Israel,433.0,43,87
+pisa_matematica,UKR,Ucrânia,431.0,45,87
+pisa_matematica,GRC,Grécia,424.0,46,87
+pisa_matematica,AZE,Azerbaijão,422.0,47,87
+pisa_matematica,ROU,Romênia,419.0,48,87
+pisa_matematica,MNG,Mongólia,419.0,49,87
+pisa_matematica,SRB,Sérvia,417.0,50,87
+pisa_matematica,GEO,Geórgia,416.0,51,87
+pisa_matematica,QAT,Qatar,416.0,52,87
+pisa_matematica,KAZ,Cazaquistão,414.0,53,87
+pisa_matematica,CYP,Chipre,412.0,54,87
+pisa_matematica,MNE,Montenegro,411.0,55,87
+pisa_matematica,MDA,Moldova,410.0,56,87
+pisa_matematica,MUS,Maurício,407.0,57,87
+pisa_matematica,THA,Tailândia,407.0,58,87
+pisa_matematica,BGR,Bulgária,405.0,59,87
+pisa_matematica,URY,Uruguai,405.0,60,87
+pisa_matematica,CHL,Chile,403.0,61,87
+pisa_matematica,MYS,Malásia,397.0,62,87
+pisa_matematica,SAU,Arábia Saudita,390.0,63,87
+pisa_matematica,MEX,México,388.0,64,87
+pisa_matematica,JOR,Jordânia,388.0,65,87
+pisa_matematica,CRI,Costa Rica,387.0,66,87
+pisa_matematica,PER,Peru,382.0,67,87
+pisa_matematica,COL,Colômbia,381.0,68,87
+pisa_matematica,MKD,Macedônia do Norte,380.0,69,87
+pisa_matematica,LBN,Líbano,377.0,70,87
+pisa_matematica,BRA,Brasil,377.0,71,87
+pisa_matematica,ARM,Armênia,376.0,72,87
+pisa_matematica,PHL,Filipinas,371.0,73,87
+pisa_matematica,ARG,Argentina,367.0,74,87
+pisa_matematica,KHM,Camboja,366.0,75,87
+pisa_matematica,ECU,Equador,366.0,76,87
+pisa_matematica,IDN,Indonésia,364.0,77,87
+pisa_matematica,KGZ,Quirguistão,364.0,78,87
+pisa_matematica,MAR,Marrocos,355.0,79,87
+pisa_matematica,PSE,Autoridade Palestina,354.0,80,87
+pisa_matematica,SLV,El Salvador,346.0,81,87
+pisa_matematica,DOM,República Dominicana,339.0,82,87
+pisa_matematica,GTM,Guatemala,334.0,83,87
+pisa_matematica,PRY,Paraguai,334.0,84,87
+pisa_matematica,KEN,Quênia,326.0,85,87
+pisa_matematica,ZMB,Zâmbia,314.0,86,87
+pisa_matematica,RWA,Ruanda,312.0,87,87

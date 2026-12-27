@@ -98,6 +98,25 @@
   const cidadePor = new Map(CID ? CID.linhas.map((l) => [l[0], l]) : []);
   const NOMES_UF = (CID && CID.ufs) || {};
 
+  const TRACOS = {
+    dinheiro: '<circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-1-1.700-1.500-3-1.500-1.700 0-3 .800-3 2.100 0 3 6 1.400 6 4.400 0 1.300-1.300 2.100-3 2.100-1.400 0-2.500-.600-3.100-1.600M12 6v1.700M12 16.300V18"/>',
+    empresas: '<path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7.500 8.500h2M7.500 12.500h2M7.500 16.500h2M16 13h1.500M16 17h1.500"/>',
+    cidades: '<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/>',
+    saude: '<path d="M12 20S4 15 4 9.300A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.300C20 15 12 20 12 20Z"/><path d="M4.500 12h4l1.500-3 2.500 5.500 1.500-2.500h5"/>',
+    mente: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.600 10.800c.700.600 1.100 1.300 1.100 2.200h5c0-.900.400-1.600 1.100-2.200A6 6 0 0 0 12 3Z"/>',
+    dilemas: '<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.500 6a2.700 2.700 0 0 0 5 0L5 7ZM19 7l-2.500 6a2.700 2.700 0 0 0 5 0L19 7Z"/>',
+    mundo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.600 3.700 5.600 3.700 9s-1.200 6.400-3.700 9c-2.500-2.600-3.700-5.600-3.700-9S9.500 5.600 12 3Z"/>',
+    sociedade: '<circle cx="9" cy="8" r="3.200"/><path d="M3 20c0-3.600 2.600-6 6-6s6 2.400 6 6M16 5.200a3 3 0 0 1 0 5.800M17.500 14.300c2.200.700 3.500 2.700 3.500 5.700"/>',
+    outros: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+    analise: '<path d="M6 3h8l4 4v14H6ZM14 3v4h4M9 17v-3M12 17v-6M15 17v-4"/>',
+    grafico: '<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
+    resultado: '<path d="M4 5h16v14H4ZM4 10h16M4 14.500h16M10 5v14"/>',
+    base: '<ellipse cx="12" cy="6" rx="7" ry="2.700"/><path d="M5 6v12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700V6M5 12c0 1.500 3.100 2.700 7 2.700s7-1.200 7-2.700"/>',
+    coluna: '<path d="M5 4h4v16H5ZM15 4h4v16h-4Z"/>',
+    fonte: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
+  };
+  const ic = (n) => `<svg class="traco" viewBox="0 0 24 24" aria-hidden="true">${TRACOS[n] || TRACOS.outros}</svg>`;
+
   function ordemGraficos(a) {
     const ordem = [];
     (a.grupos || []).forEach((g) => g.itens.forEach((i) => ordem.push(i)));
@@ -107,9 +126,15 @@
   const TODOS_GRAFICOS = [];
   S.analises.forEach((a) => ordemGraficos(a).forEach((i) => TODOS_GRAFICOS.push({ a, g: a.graficos[i], i })));
   const miniDe = (a, g) => (g && g.tipo === 'img' ? caminho(a, g.mini || g.arq) : null);
+  const vivo = (g) => !!g && g.tipo === 'vivo';
+  function visual(a, g) { // miniatura: desenho para gráfico interativo, foto para imagem
+    if (vivo(g)) return `<span class="mini-viva">${Graficos.mini(g.spec)}</span>`;
+    const m = miniDe(a, g);
+    return m ? `<img loading="lazy" src="${m}" alt="">` : `<span class="sem-capa">${ic('grafico')}</span>`;
+  }
   function capa(a) {
-    for (const i of ordemGraficos(a)) { const m = miniDe(a, a.graficos[i]); if (m) return m; }
-    return null;
+    const o = ordemGraficos(a);
+    return o.length ? visual(a, a.graficos[o[0]]) : `<span class="sem-capa">${ic(a.temas[0])}</span>`;
   }
 
   const CARREGADOS = {}, ESPERANDO = {};
@@ -143,7 +168,7 @@
   function etiquetaTema(id, comLink) {
     const t = temaPor[id];
     if (!t) return '';
-    const dentro = `${t.icone} ${esc(t.nome)}`;
+    const dentro = `${ic(t.id)} ${esc(t.nome)}`;
     return comLink
       ? `<a class="etiqueta etiqueta-tema" style="--cor:${t.cor}" href="#/tema/${t.id}">${dentro}</a>`
       : `<span class="etiqueta etiqueta-tema" style="--cor:${t.cor}">${dentro}</span>`;
@@ -157,17 +182,16 @@
     return p.join(' · ');
   }
   function cartaoAnalise(a) {
-    const c = capa(a);
     const t = temaPor[a.temas[0]];
     return `<a class="analise-cartao" href="#/analise/${encodeURIComponent(a.slug)}">
-      <div class="analise-capa">${c ? `<img loading="lazy" src="${c}" alt="">` : `<span class="sem-capa">${t ? t.icone : '📄'}</span>`}</div>
+      <div class="analise-capa">${capa(a)}</div>
       <div class="analise-corpo">
-        <div class="analise-meta"><span>${fmtData(a.data)}</span>${etiquetaStatus(a)}${a.temas.map((x) => etiquetaTema(x, false)).join('')}</div>
+        <div class="analise-meta"><b>${t ? esc(t.nome) : ''}</b><span>${fmtData(a.data)}</span>${etiquetaStatus(a)}</div>
         <h3>${esc(a.titulo)}</h3>
         <p>${esc(a.resumo)}</p>
-        <div class="analise-conta">${contagemAnalise(a)}</div>
       </div></a>`;
   }
+
   const dataCurta = (s) => String(s || '').replace(/^coletad[oa] em /, 'coleta ').slice(0, 60);
   function cartaoBase(b) {
     return `<a class="base-cartao" href="#/base/${b.nome}">
@@ -179,21 +203,21 @@
   }
   function miniaturaHtml(item, k) {
     const { a, g } = item;
-    const m = miniDe(a, g);
     return `<figure class="miniatura">
-      <button type="button" data-k="${k}" aria-label="Ampliar ${esc(g.titulo)}">${m ? `<img loading="lazy" src="${m}" alt="${esc(g.titulo)}">` : '<span class="html-icone">📈</span>'}</button>
+      <button type="button" data-k="${k}" aria-label="Abrir o gráfico ${esc(g.titulo)}">${visual(a, g)}</button>
       <figcaption><b>${esc(g.titulo)}</b><a href="#/analise/${encodeURIComponent(a.slug)}">${esc(a.titulo)}</a></figcaption>
     </figure>`;
   }
+
   const itemLightbox = ({ a, g }) => ({
-    src: caminho(a, g.arq), tipo: g.tipo, titulo: g.titulo, sub: a.titulo, link: '#/analise/' + encodeURIComponent(a.slug),
+    src: vivo(g) ? '' : caminho(a, g.arq), spec: g.spec, tipo: g.tipo, titulo: g.titulo, sub: a.titulo, link: '#/analise/' + encodeURIComponent(a.slug),
   });
 
   // ------------------------------------------------------------ busca
   let INDICE = null;
   const PESO = { tema: 1.25, analise: 1.3, grafico: 1, resultado: 0.85, cidade: 1, base: 1.15, coluna: 0.7, fonte: 0.8 };
   const GRUPOS = [
-    ['tema', 'Temas'], ['analise', 'Análises'], ['grafico', 'Gráficos'], ['resultado', 'Tabelas de resultado'],
+    ['tema', 'Temas'], ['analise', 'Pesquisas'], ['grafico', 'Gráficos'], ['resultado', 'Tabelas de resultado'],
     ['cidade', 'Cidades e estados'], ['base', 'Bases de dados'], ['coluna', 'Dentro das bases'], ['fonte', 'Fontes de dados'],
   ];
   const LIMITE_GRUPO = { cidade: 5, coluna: 3 };
@@ -201,32 +225,32 @@
     if (INDICE) return INDICE;
     const L = [];
     const add = (o) => { o.nt = norm(o.titulo); o.nk = norm(o.chave || ''); o.nc = o.corpo ? norm(o.corpo) : ''; L.push(o); };
-    S.temas.forEach((t) => add({ tipo: 'tema', titulo: t.nome, sub: t.descricao, url: '#/tema/' + t.id, chave: (t.palavras || []).join(' '), icone: t.icone }));
+    S.temas.forEach((t) => add({ tipo: 'tema', titulo: t.nome, sub: t.descricao, url: '#/tema/' + t.id, chave: (t.palavras || []).join(' '), icone: ic(t.id) }));
     S.analises.forEach((a) => {
       const nomesTemas = a.temas.map((t) => (temaPor[t] || {}).nome || '').join(' ');
       add({ tipo: 'analise', titulo: a.titulo, sub: `${fmtData(a.data)} · ${a.resumo}`, url: '#/analise/' + encodeURIComponent(a.slug),
-        chave: a.slug.replace(/[_-]/g, ' ') + ' ' + nomesTemas, corpo: a.texto, mini: capa(a), icone: '📊' });
+        chave: a.slug.replace(/[_-]/g, ' ') + ' ' + nomesTemas, corpo: a.texto, icone: ic('analise') });
       a.graficos.forEach((g, i) => add({ tipo: 'grafico', titulo: g.titulo, sub: a.titulo, url: `#/analise/${encodeURIComponent(a.slug)}/g/${i}`,
-        chave: (g.grupo || '') + ' ' + a.titulo + ' ' + g.arq, mini: miniDe(a, g), icone: '📈' }));
+        chave: (g.grupo || '') + ' ' + a.titulo + ' ' + g.arq, icone: ic('grafico') }));
       a.tabelas.forEach((t, i) => add({ tipo: 'resultado', titulo: t.titulo, sub: `${t.arq} · ${a.titulo}`, url: `#/analise/${encodeURIComponent(a.slug)}/t/${i}`,
-        chave: (t.colunas || []).map((c) => c.r + ' ' + c.n).join(' ') + ' ' + a.titulo, icone: '📋' }));
+        chave: (t.colunas || []).map((c) => c.r + ' ' + c.n).join(' ') + ' ' + a.titulo, icone: ic('resultado') }));
     });
     S.bases.forEach((b) => {
-      add({ tipo: 'base', titulo: b.titulo, sub: b.descricao, url: '#/base/' + b.nome, chave: `${b.nome.replace(/_/g, ' ')} ${b.org} ${b.fonte}`, corpo: b.texto, icone: '🗄️' });
+      add({ tipo: 'base', titulo: b.titulo, sub: b.descricao, url: '#/base/' + b.nome, chave: `${b.nome.replace(/_/g, ' ')} ${b.org} ${b.fonte}`, corpo: b.texto, icone: ic('base') });
       b.colunas.forEach((c) => add({ tipo: 'coluna', titulo: c.r, sub: `${c.desc || c.n} · ${b.titulo}`, url: `#/base/${b.nome}/c/${c.n}`,
-        chave: c.n.replace(/_/g, ' ') + ' ' + (c.desc || ''), icone: '🔤' }));
+        chave: c.n.replace(/_/g, ' ') + ' ' + (c.desc || ''), icone: ic('coluna') }));
     });
-    S.fontes.forEach((f, i) => add({ tipo: 'fonte', titulo: f.nome, sub: f.oque, url: '#/fontes/f/' + i, chave: `${f.detalhe} ${f.oque} ${f.secao} ${f.status}`, icone: '🔗' }));
+    S.fontes.forEach((f, i) => add({ tipo: 'fonte', titulo: f.nome, sub: f.oque, url: '#/fontes/f/' + i, chave: `${f.detalhe} ${f.oque} ${f.secao} ${f.status}`, icone: ic('fonte') }));
     if (CID) {
       const porUf = {};
       CID.linhas.forEach((l) => { const u = porUf[l[2]] || (porUf[l[2]] = { n: 0, pop: 0 }); u.n++; u.pop += l[4] || 0; });
       Object.keys(porUf).sort().forEach((uf) => {
         const nome = NOMES_UF[uf] || uf;
-        add({ tipo: 'cidade', titulo: `${nome} (estado)`, sub: `${uf} · ${plural(porUf[uf].n, 'cidade', 'cidades')}`, url: '#/cidades?uf=' + uf, chave: uf, peso: porUf[uf].pop * 3, icone: '🗺️' });
+        add({ tipo: 'cidade', titulo: `${nome} (estado)`, sub: `${uf} · ${plural(porUf[uf].n, 'cidade', 'cidades')}`, url: '#/cidades?uf=' + uf, chave: uf, peso: porUf[uf].pop * 3, icone: ic('mundo') });
       });
       CID.linhas.forEach(([cod, nome, uf, regiao, pop]) => add({
         tipo: 'cidade', titulo: `${nome} (${uf})`, sub: `${NOMES_UF[uf] || uf} · ${regiao || ''}${pop ? ' · ' + fmtInt.format(pop) + ' habitantes' : ''}`,
-        url: '#/cidade/' + cod, chave: `${NOMES_UF[uf] || ''} ${cod}`, peso: pop || 0, icone: '📍',
+        url: '#/cidade/' + cod, chave: `${NOMES_UF[uf] || ''} ${cod}`, peso: pop || 0, icone: ic('cidades'),
       }));
     }
     INDICE = L;
@@ -277,7 +301,7 @@
     const qq = encodeURIComponent(q);
     if (!res.length) {
       return `<div class="sug-vazio">Nada encontrado para “${esc(q)}”. Tente outra palavra, ou escolha um tema:</div>
-        <div class="sug-chips">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${t.icone} ${esc(t.nome)}</a>`).join('')}</div>`;
+        <div class="sug-chips">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${ic(t.id)} ${esc(t.nome)}</a>`).join('')}</div>`;
     }
     let html = '';
     agrupar(res).forEach((itens, tipo) => {
@@ -296,14 +320,14 @@
       const maior = CID.linhas.reduce((m, l) => ((l[4] || 0) > (m[4] || 0) ? l : m), CID.linhas[0]);
       ex.push(maior[1]);
     }
-    const palavras = ['patrimônio', 'empresas', 'PIB', 'renda', 'população', 'remédios', 'inteligência', 'sono'];
+    const palavras = ['homicídios', 'casamento', 'imóvel', 'renda', 'impostos', 'aposentadoria'];
     palavras.forEach((p) => { if (ex.length < 6 && buscar(p).length) ex.push(p); });
     return ex;
   }
   function sugestoesVazias() {
     const recentes = S.analises.slice(0, 3);
-    return `<div class="sug-grupo"><div class="sug-cab"><span>Temas</span></div><div class="sug-chips">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${t.icone} ${esc(t.nome)}</a>`).join('')}</div></div>
-      <div class="sug-grupo"><div class="sug-cab"><span>Análises mais recentes</span></div>${recentes.map((a) => `<a class="sug-item" href="#/analise/${encodeURIComponent(a.slug)}">${iconeItem({ mini: capa(a), icone: '📊' })}<span class="sug-texto"><span class="sug-titulo">${esc(a.titulo)}</span><span class="sug-sub">${fmtData(a.data)} · ${esc(a.resumo)}</span></span></a>`).join('')}</div>
+    return `<div class="sug-grupo"><div class="sug-cab"><span>Temas</span></div><div class="sug-chips">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${ic(t.id)} ${esc(t.nome)}</a>`).join('')}</div></div>
+      <div class="sug-grupo"><div class="sug-cab"><span>Análises mais recentes</span></div>${recentes.map((a) => `<a class="sug-item" href="#/analise/${encodeURIComponent(a.slug)}">${iconeItem({ icone: ic('analise') })}<span class="sug-texto"><span class="sug-titulo">${esc(a.titulo)}</span><span class="sug-sub">${fmtData(a.data)} · ${esc(a.resumo)}</span></span></a>`).join('')}</div>
       <div class="sug-grupo"><div class="sug-cab"><span>Experimente buscar</span></div><div class="sug-chips">${exemplosDeBusca().map((p) => `<button type="button" class="chip" data-q="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
   }
   const CAIXAS = [];
@@ -372,11 +396,12 @@
     lb.innerHTML = `<div class="lb-barra">
         <div class="lb-legenda"><b>${esc(it.titulo)}</b>${it.link ? `<a href="${it.link}">${esc(it.sub || '')}</a>` : `<span>${esc(it.sub || '')}</span>`}</div>
         ${varios ? `<span class="lb-conta">${LB.i + 1} de ${LB.itens.length}</span>` : ''}
-        <a class="lb-botao" href="${it.src}" target="_blank" rel="noopener">Abrir original</a>
-        <button type="button" class="lb-botao" data-lb="fechar">✕ Fechar</button>
+        ${it.src ? `<a class="lb-botao" href="${it.src}" target="_blank" rel="noopener">Abrir original</a>` : ''}
+        <button type="button" class="lb-botao" data-lb="fechar">Fechar</button>
       </div>
-      <div class="lb-palco">${it.tipo === 'html' ? `<iframe src="${it.src}" title="${esc(it.titulo)}"></iframe>` : `<img src="${it.src}" alt="${esc(it.titulo)}" title="Clique para ampliar">`}</div>
+      <div class="lb-palco">${it.spec ? '<div class="lb-cartao"><div class="lb-vivo"></div></div>' : it.tipo === 'html' ? `<iframe src="${it.src}" title="${esc(it.titulo)}"></iframe>` : `<img src="${it.src}" alt="${esc(it.titulo)}" title="Clique para ampliar">`}</div>
       ${varios ? '<button type="button" class="lb-seta lb-ant" data-lb="ant" aria-label="Anterior">‹</button><button type="button" class="lb-seta lb-prox" data-lb="prox" aria-label="Próximo">›</button>' : ''}`;
+    if (it.spec) Graficos.montar($('.lb-vivo', lb), it.spec, { alto: Math.min(window.innerHeight * 0.68, 760) });
   }
   function passo(d) { if (!LB) return; LB.i = (LB.i + d + LB.itens.length) % LB.itens.length; desenharLB(); }
   function fecharLightbox(silencioso) {
@@ -397,13 +422,13 @@
   let toqueX = null;
   lb.addEventListener('touchstart', (e) => { toqueX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   lb.addEventListener('touchend', (e) => {
-    if (toqueX == null || $('.lb-palco.zoom', lb)) return;
+    if (toqueX == null || $('.lb-palco.zoom', lb) || $('.lb-vivo', lb)) return;
     const dx = e.changedTouches[0].clientX - toqueX;
     if (Math.abs(dx) > 60) passo(dx < 0 ? 1 : -1);
     toqueX = null;
   });
   document.addEventListener('keydown', (e) => {
-    if (lb.hidden) return;
+    if (lb.hidden || (e.key !== 'Escape' && e.target.tagName === 'INPUT')) return;
     if (e.key === 'Escape') fecharLightbox();
     else if (e.key === 'ArrowLeft') passo(-1);
     else if (e.key === 'ArrowRight') passo(1);
@@ -434,7 +459,7 @@
     }).join('');
     alvo.innerHTML = `<div class="ti">
       <div class="ti-barra"><input type="search" placeholder="Filtrar nesta tabela…" aria-label="Filtrar tabela">${selects}
-        <span class="ti-conta"></span><button type="button" class="botao" data-baixar>⬇ Baixar CSV</button></div>
+        <span class="ti-conta"></span><button type="button" class="botao" data-baixar>Baixar CSV</button></div>
       <div class="ti-rolo"><table><thead></thead><tbody></tbody></table></div>
       <div class="ti-paginas"></div></div>`;
     const thead = $('thead', alvo), tbody = $('tbody', alvo), conta = $('.ti-conta', alvo), pags = $('.ti-paginas', alvo);
@@ -519,78 +544,61 @@
   }
 
   // ------------------------------------------------------------ gráfico de linha (página da cidade)
-  function graficoLinha(pontos, nomeY) {
+  function graficoLinha(el, pontos, nomeY, fonte) {
     pontos = pontos.filter((p) => p[1] != null && !isNaN(p[1]) && p[0] != null);
-    if (pontos.length < 2) return '';
-    const W = 760, H = 270, m = { e: 70, d: 18, t: 16, b: 30 };
-    const xs = pontos.map((p) => p[0]), ys = pontos.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs);
-    let y0 = Math.min(...ys), y1 = Math.max(...ys);
-    if (y0 > 0) y0 = 0;
-    if (y1 === y0) y1 = y0 + 1;
-    const passoY = Math.pow(10, Math.floor(Math.log10((y1 - y0) / 4)));
-    const opcoes = [1, 2, 2.5, 5, 10].map((k) => k * passoY);
-    const tick = opcoes.find((k) => (y1 - y0) / k <= 5) || opcoes[opcoes.length - 1];
-    y0 = Math.floor(y0 / tick) * tick;
-    y1 = Math.ceil(y1 / tick) * tick;
-    const px = (x) => m.e + (x1 === x0 ? 0.5 : (x - x0) / (x1 - x0)) * (W - m.e - m.d);
-    const py = (y) => H - m.b - ((y - y0) / (y1 - y0)) * (H - m.t - m.b);
-    let g = '';
-    for (let y = y0; y <= y1 + tick / 2; y += tick) {
-      g += `<line class="grade" x1="${m.e}" x2="${W - m.d}" y1="${py(y)}" y2="${py(y)}"/><text x="${m.e - 8}" y="${py(y) + 4}" text-anchor="end">${fmtCurto(y)}</text>`;
-    }
-    const passoX = Math.max(1, Math.ceil(xs.length / 9));
-    xs.forEach((x, k) => { if (k % passoX === 0 || k === xs.length - 1) g += `<text x="${px(x)}" y="${H - 10}" text-anchor="middle">${x}</text>`; });
-    const caminhoL = pontos.map((p, k) => `${k ? 'L' : 'M'}${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join('');
-    const area = `${caminhoL}L${px(pontos[pontos.length - 1][0]).toFixed(1)},${py(y0)}L${px(pontos[0][0]).toFixed(1)},${py(y0)}Z`;
-    const bolas = pontos.map((p) => `<circle cx="${px(p[0]).toFixed(1)}" cy="${py(p[1]).toFixed(1)}" r="3.5"><title>${p[0]}: ${fmtNum(p[1])}</title></circle>`).join('');
-    return `<svg class="grafico-linha" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nomeY)} por ano">${g}<line class="eixo" x1="${m.e}" x2="${W - m.d}" y1="${py(y0)}" y2="${py(y0)}"/><path class="area" d="${area}"/><path class="linha" d="${caminhoL}"/>${bolas}</svg>`;
+    el.innerHTML = '';
+    if (pontos.length < 2) return;
+    const grande = Math.max(...pontos.map((p) => Math.abs(p[1]))) >= 1e6;
+    const caixa = el.appendChild(document.createElement('div'));
+    Graficos.montar(caixa, { id: norm(nomeY).replace(/ /g, '_') || 'grafico', tipo: 'linhas', titulo: nomeY, x: pontos.map((p) => p[0]), linhas: [{ nome: nomeY, v: pontos.map((p) => p[1]) }], formato: grande ? { curto: true } : {}, fonte }, {});
   }
 
   // ------------------------------------------------------------ páginas
   function paginaInicio() {
     titulo('');
-    const nGraf = TODOS_GRAFICOS.length;
     const nLinhas = S.bases.reduce((s, b) => s + (b.linhas || 0), 0);
-    const contaTema = (id) => ({ a: S.analises.filter((a) => a.temas.includes(id)).length, b: S.bases.filter((b) => b.temas.includes(id)).length });
+    const estrela = TODOS_GRAFICOS.find(({ g }) => vivo(g) && g.spec.calc === 'renda') || TODOS_GRAFICOS.find(({ g }) => vivo(g));
+    const fatos = S.analises.filter((a) => a.destaque).slice(0, 12);
     main.innerHTML = `
       <section class="heroi">
-        <h1>Tudo o que já foi pesquisado, num lugar só</h1>
-        <p class="lead">${plural(S.analises.length, 'análise', 'análises')}, ${plural(nGraf, 'gráfico', 'gráficos')} e ${plural(S.bases.length, 'base', 'bases')} de dados com ${fmtQtd(nLinhas)}${nLinhas >= 1e6 ? ' de' : ''} linhas${CID ? `, sobre ${fmtInt.format(CID.linhas.length)} cidades` : ''}. Digite um assunto, uma cidade ou o nome de um dado.</p>
-        ${caixaBusca('busca-inicio', true, 'O que você quer encontrar? Ex.: patrimônio, Campinas, empresas…')}
-        <div class="experimente"><span>Experimente:</span>${exemplosDeBusca().map((p) => `<button type="button" class="chip" data-ex="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+        <div class="heroi-texto">
+          <h1>A realidade em números, não em impressão</h1>
+          <p class="lead">${plural(S.analises.length, 'pesquisa', 'pesquisas')} sobre o Brasil e o mundo, com a resposta curta primeiro e a fonte de cada número. Busque um assunto, uma cidade ou um dado.</p>
+          ${caixaBusca('busca-inicio', true, 'O que você quer saber?')}
+          <div class="experimente">${exemplosDeBusca().map((p) => `<button type="button" class="chip" data-ex="${esc(p)}">${esc(p)}</button>`).join('')}</div>
+        </div>
+        ${estrela ? `<div class="heroi-vivo"><div id="estrela"></div><a class="seguir" href="#/analise/${encodeURIComponent(estrela.a.slug)}">Ler a pesquisa completa</a></div>` : ''}
       </section>
-      <div class="numeros">
-        <a class="numero" href="#/analises"><b>${S.analises.length}</b><span>análises</span></a>
-        <a class="numero" href="#/graficos"><b>${nGraf}</b><span>gráficos</span></a>
-        <a class="numero" href="#/bases"><b>${S.bases.length}</b><span>bases de dados</span></a>
-        ${CID ? `<a class="numero" href="#/cidades"><b>${fmtInt.format(CID.linhas.length)}</b><span>cidades</span></a>` : ''}
-        <a class="numero" href="#/fontes"><b>${S.fontes.length}</b><span>fontes mapeadas</span></a>
-      </div>
-      <div class="secao-cab"><h2>Temas</h2></div>
-      <div class="temas-grade">${S.temas.map((t) => { const c = contaTema(t.id); return `<a class="tema-cartao" style="--cor:${t.cor}" href="#/tema/${t.id}"><span class="ic">${t.icone}</span><b>${esc(t.nome)}</b><span>${[c.a ? plural(c.a, 'análise', 'análises') : '', c.b ? plural(c.b, 'base', 'bases') : ''].filter(Boolean).join(' · ')}</span></a>`; }).join('')}</div>
-      <div class="secao-cab"><h2>Análises mais recentes</h2><a href="#/analises">Ver todas →</a></div>
-      <div class="grade-analises">${S.analises.slice(0, 6).map(cartaoAnalise).join('')}</div>
-      ${nGraf ? `<div class="secao-cab"><h2>Gráficos</h2><a href="#/graficos">Ver todos os ${nGraf} →</a></div>
-      <div class="faixa-graficos" id="faixa">${TODOS_GRAFICOS.slice(0, 12).map(miniaturaHtml).join('')}</div>` : ''}
-      <div class="secao-cab"><h2>Bases de dados</h2><a href="#/bases">Ver todas →</a></div>
-      <div class="grade-bases">${S.bases.slice().sort((a, b) => (b.linhas || 0) - (a.linhas || 0)).slice(0, 6).map(cartaoBase).join('')}</div>`;
+      ${fatos.length ? `<div class="secao-cab"><h2>Números que mudam a ideia que se tem</h2></div>
+      <div class="fatos-grade">${fatos.map((a) => `<a class="fato-cartao" href="#/analise/${encodeURIComponent(a.slug)}"><b>${esc(a.destaque.numero)}</b><span>${esc(a.destaque.texto)}</span></a>`).join('')}</div>` : ''}
+      <div class="secao-cab"><h2>Pesquisas</h2><a href="#/analises">Ver todas as ${S.analises.length}</a></div>
+      <div class="chips" id="filtro-tema"><button type="button" class="chip ativo" data-t="">Mais recentes</button>${S.temas.filter((t) => S.analises.some((a) => a.temas.includes(t.id))).map((t) => `<button type="button" class="chip" data-t="${t.id}">${esc(t.nome)}</button>`).join('')}</div>
+      <div class="grade-analises" id="lista-inicio"></div>
+      <div class="secao-cab"><h2>Para consultar você mesmo</h2></div>
+      <div class="portas">
+        ${CID ? `<a class="porta" href="#/cidades">${ic('cidades')}<b>Sua cidade</b><span>População, PIB, renda e mortes de cada uma das ${fmtInt.format(CID.linhas.length)} cidades, ano a ano.</span></a>` : ''}
+        <a class="porta" href="#/graficos">${ic('grafico')}<b>Todos os gráficos</b><span>${TODOS_GRAFICOS.length} gráficos para tocar, ampliar, ver em tabela e baixar.</span></a>
+        <a class="porta" href="#/bases">${ic('base')}<b>Bases de dados</b><span>${S.bases.length} bases com ${fmtQtd(nLinhas)}${nLinhas >= 1e6 ? ' de' : ''} linhas, para filtrar e baixar.</span></a>
+        <a class="porta" href="#/fontes">${ic('fonte')}<b>De onde vêm os números</b><span>${S.fontes.length} fontes mapeadas, com o endereço de cada uma.</span></a>
+      </div>`;
     const caixa = $('#busca-inicio');
     ligarBusca(caixa);
     $$('[data-ex]').forEach((b) => b.addEventListener('click', () => { const i = $('input', caixa); i.value = b.dataset.ex; i.focus(); i.dispatchEvent(new Event('input')); }));
-    const faixa = $('#faixa');
-    if (faixa) faixa.addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) abrirLightbox(TODOS_GRAFICOS.slice(0, 12).map(itemLightbox), +b.dataset.k); });
+    if (estrela) Graficos.montar($('#estrela'), estrela.g.spec, {});
+    const lista = (t) => { $('#lista-inicio').innerHTML = S.analises.filter((a) => (t ? a.temas.includes(t) : a.status !== 'andamento')).slice(0, 9).map(cartaoAnalise).join(''); };
+    $('#filtro-tema').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (!b) return; $$('#filtro-tema .chip').forEach((x) => x.classList.toggle('ativo', x === b)); lista(b.dataset.t); });
+    lista('');
   }
 
   function chipsTemas(ativo, base) {
-    return `<div class="chips"><a class="chip ${!ativo ? 'ativo' : ''}" href="${base}">Todos</a>${S.temas.map((t) => `<a class="chip ${ativo === t.id ? 'ativo' : ''}" href="${base}?tema=${t.id}">${t.icone} ${esc(t.nome)}</a>`).join('')}</div>`;
+    return `<div class="chips"><a class="chip ${!ativo ? 'ativo' : ''}" href="${base}">Todos</a>${S.temas.map((t) => `<a class="chip ${ativo === t.id ? 'ativo' : ''}" href="${base}?tema=${t.id}">${ic(t.id)} ${esc(t.nome)}</a>`).join('')}</div>`;
   }
 
   function paginaAnalises(params) {
-    titulo('Análises');
+    titulo('Pesquisas');
     const tema = params.get('tema') || '';
-    main.innerHTML = `<h1>Análises</h1>
-      <p class="lead">Cada análise responde uma pergunta: tem a resposta curta, os gráficos, a conclusão e as tabelas com os números.</p>
+    main.innerHTML = `<h1>Pesquisas</h1>
+      <p class="lead">Cada uma responde uma pergunta: a resposta curta vem primeiro, depois os gráficos, a explicação e as fontes.</p>
       ${chipsTemas(tema, '#/analises')}
       <div class="filtros"><input class="filtro-texto" type="search" placeholder="Filtrar análises por palavra…" aria-label="Filtrar análises"></div>
       <div class="grade-analises" id="lista"></div>`;
@@ -608,77 +616,66 @@
     if (!a) return pagina404();
     titulo(a.titulo);
     const ordem = ordemGraficos(a);
-    const saltos = [];
-    let html = `<p class="migalhas"><a href="#/analises">Análises</a> › ${fmtData(a.data)}</p>
-      <header class="pagina-cab"><h1>${esc(a.titulo)}</h1>
-      <div class="meta-linha">${a.data ? `<span>Feita em ${fmtData(a.data)}</span>` : ''}${etiquetaStatus(a)}${a.temas.map((t) => etiquetaTema(t, true)).join('')}</div></header>`;
+    const itens = ordem.map((i) => itemLightbox({ a, g: a.graficos[i] }));
+    const vivos = a.graficos.some(vivo);
+    const figura = (i) => {
+      const gr = a.graficos[i];
+      if (vivo(gr)) return `<div class="vivo" data-vivo="${i}"></div>`;
+      const src = caminho(a, gr.arq);
+      return gr.tipo === 'html'
+        ? `<figure class="figura" id="g-${i}"><iframe loading="lazy" src="${src}" title="${esc(gr.titulo)}"></iframe><figcaption><b>${esc(gr.titulo)}</b><a href="${src}" target="_blank" rel="noopener">Abrir em tela cheia</a></figcaption></figure>`
+        : `<figure class="figura" id="g-${i}"><button type="button" data-g="${i}" aria-label="Ampliar ${esc(gr.titulo)}"><img loading="lazy" src="${src}" alt="${esc(gr.titulo)}"${gr.w ? ` width="${gr.w}" height="${gr.h}"` : ''}></button><figcaption><b>${esc(gr.titulo)}</b></figcaption></figure>`;
+    };
     let corpo = '';
-    if (a.resposta_html) {
-      saltos.push(['s-resposta', 'Resposta']);
-      corpo += `<section id="s-resposta"><div class="resposta"><div class="resposta-rotulo">Resposta curta</div>${a.resposta_html}</div></section>`;
-    } else if (a.status === 'andamento') {
-      corpo += '<div class="aviso">Esta análise ainda está em andamento: tem a pergunta, mas ainda não tem conclusão.</div>';
-    }
-    if (a.graficos.length) {
-      saltos.push(['s-graficos', `Gráficos (${a.graficos.length})`]);
-      corpo += `<section id="s-graficos"><h2>Gráficos</h2>`;
-      (a.grupos || []).forEach((g) => {
-        corpo += `<div class="grupo-graficos">${g.titulo ? `<h3>${esc(g.titulo)}</h3>` : ''}<div class="figuras uma">`;
-        g.itens.forEach((i) => {
-          const gr = a.graficos[i];
-          const src = caminho(a, gr.arq);
-          corpo += gr.tipo === 'html'
-            ? `<figure class="figura" id="g-${i}"><iframe loading="lazy" src="${src}" title="${esc(gr.titulo)}"></iframe><figcaption><b>${esc(gr.titulo)}</b><a href="${src}" target="_blank" rel="noopener">Abrir em tela cheia</a></figcaption></figure>`
-            : `<figure class="figura" id="g-${i}"><button type="button" data-g="${i}" aria-label="Ampliar ${esc(gr.titulo)}"><img loading="lazy" src="${src}" alt="${esc(gr.titulo)}"${gr.w ? ` width="${gr.w}" height="${gr.h}"` : ''}></button><figcaption><b>${esc(gr.titulo)}</b><a href="${src}" target="_blank" rel="noopener">Abrir original</a></figcaption></figure>`;
-        });
-        corpo += '</div></div>';
-      });
-      corpo += '</section>';
-    }
-    if (a.conclusao_html) {
-      saltos.push(['s-conclusao', 'Conclusão']);
-      corpo += `<section id="s-conclusao"><h2>Conclusão</h2><div class="texto">${a.conclusao_html}</div></section>`;
-    }
-    (a.notas || []).forEach((n, k) => {
-      saltos.push(['s-nota-' + k, n.titulo]);
-      corpo += `<section id="s-nota-${k}"><h2>${esc(n.titulo)}</h2><div class="texto">${n.html}</div></section>`;
+    if (a.resposta_html) corpo += `<section id="s-resposta" class="resposta"><h2>Resposta curta</h2>${a.resposta_html}</section>`;
+    else if (a.status === 'andamento') corpo += '<div class="aviso">Esta pesquisa ainda está em andamento: tem a pergunta, mas ainda não tem conclusão.</div>';
+    const soltos = vivos ? a.soltos : ordem;
+    if (soltos.length) corpo += `<section>${soltos.map(figura).join('')}</section>`;
+    if (a.conclusao_html) corpo += `<section class="texto" id="s-texto">${a.conclusao_html}</section>`;
+    (a.notas || []).forEach((n) => { corpo += `<section class="texto"><h2>${esc(n.titulo)}</h2>${n.html}</section>`; });
+    let dados = '';
+    a.tabelas.forEach((t, i) => {
+      dados += `<details class="dobra" id="t-${i}"><summary>${esc(t.titulo)}</summary><div class="dobra-corpo">
+        ${t.linhas ? `<div data-tabela="${i}"></div>` : `<p><a class="botao" href="${caminho(a, t.arq)}" download>Baixar ${esc(t.arq)}</a> <span class="cinza pequeno">(arquivo grande, não cabe na página)</span></p>`}</div></details>`;
     });
-    if (a.tabelas.length) {
-      saltos.push(['s-tabelas', `Tabelas (${a.tabelas.length})`]);
-      corpo += `<section id="s-tabelas"><h2>Tabelas de resultado</h2>`;
-      a.tabelas.forEach((t, i) => {
-        corpo += `<h3 id="t-${i}">${esc(t.titulo)} <span class="mono">${esc(t.arq)}</span></h3>
-          ${t.linhas ? `<div data-tabela="${i}"></div>` : `<p><a class="botao" href="${caminho(a, t.arq)}" download>⬇ Baixar ${esc(t.arq)}</a> <span class="cinza pequeno">(arquivo grande, não cabe na página)</span></p>`}`;
-      });
-      corpo += '</section>';
-    }
-    let metodo = '';
-    if (a.pergunta_html) metodo += `<h3>A pergunta</h3><div class="texto">${a.pergunta_html}</div>`;
-    a.consultas.forEach((c) => { metodo += `<details class="dobra"><summary>Consulta SQL: ${esc(c.arq)}</summary><div class="dobra-corpo"><pre><code>${esc(c.sql)}</code></pre></div></details>`; });
+    if (a.pergunta_html) dados += `<details class="dobra"><summary>A pergunta que deu origem à pesquisa</summary><div class="dobra-corpo texto">${a.pergunta_html}</div></details>`;
+    a.consultas.forEach((c) => { dados += `<details class="dobra"><summary>Consulta usada (${esc(c.arq)})</summary><div class="dobra-corpo"><pre><code>${esc(c.sql)}</code></pre></div></details>`; });
     const arquivos = [];
-    if (a.pagina) arquivos.push(`<li><a class="botao" href="${caminho(a, a.pagina)}" target="_blank" rel="noopener">📄 Página original da análise</a></li>`);
-    a.tabelas.forEach((t) => arquivos.push(`<li><a class="botao" href="${caminho(a, t.arq)}" download>⬇ ${esc(t.arq)}</a></li>`));
-    a.arquivos.forEach((f) => arquivos.push(`<li><a class="botao" href="${caminho(a, f.arq)}" target="_blank" rel="noopener">📎 ${esc(f.titulo)}</a></li>`));
-    if (arquivos.length) metodo += `<h3>Arquivos</h3><ul class="lista-arquivos">${arquivos.join('')}</ul>`;
-    if (metodo) {
-      saltos.push(['s-metodo', 'Pergunta e método']);
-      corpo += `<section id="s-metodo"><h2>Pergunta e método</h2>${metodo}</section>`;
-    }
+    if (a.pagina) arquivos.push(`<li><a class="botao" href="${caminho(a, a.pagina)}" target="_blank" rel="noopener">Página original</a></li>`);
+    a.arquivos.forEach((f) => arquivos.push(`<li><a class="botao" href="${caminho(a, f.arq)}" target="_blank" rel="noopener">${esc(f.titulo)}</a></li>`));
+    if (arquivos.length) dados += `<ul class="lista-arquivos">${arquivos.join('')}</ul>`;
+    if (dados) corpo += `<section id="s-dados"><h2>Números e método</h2>${dados}</section>`;
     const bases = a.bases.map((n) => basePor[n]).filter(Boolean);
-    if (bases.length) {
-      saltos.push(['s-bases', `Bases usadas (${bases.length})`]);
-      corpo += `<section id="s-bases"><h2>Bases usadas</h2><div class="grade-bases">${bases.map(cartaoBase).join('')}</div></section>`;
-    }
-    if (saltos.length > 2) html += `<nav class="saltos" aria-label="Partes da análise">${saltos.map(([id, r]) => `<button type="button" class="chip" data-salto="${id}">${esc(r)}</button>`).join('')}</nav>`;
-    main.innerHTML = html + corpo;
-    $$('[data-tabela]').forEach((el) => {
+    if (bases.length) corpo += `<section id="s-bases"><h2>Bases usadas</h2><ul class="lista-bases">${bases.map((b) => `<li><a href="#/base/${b.nome}">${esc(b.titulo)}</a><span>${esc(b.org)}${b.data_dado ? '. Dado: ' + esc(dataCurta(b.data_dado)) : ''}</span></li>`).join('')}</ul></section>`;
+    const irmas = S.analises.filter((x) => x !== a && x.status !== 'andamento' && x.temas.some((t) => a.temas.includes(t))).slice(0, 3);
+    main.innerHTML = `<p class="migalhas"><a href="#/analises">Pesquisas</a>${a.temas.map((t) => ` / <a href="#/tema/${t}">${esc((temaPor[t] || {}).nome || '')}</a>`).join('')}</p>
+      <header class="pagina-cab"><h1>${esc(a.titulo)}</h1><div class="meta-linha">${a.data ? `<span>${fmtData(a.data)}</span>` : ''}${etiquetaStatus(a)}</div></header>
+      <div class="leitura"><article>${corpo}</article><aside class="indice"><nav aria-label="Nesta página"><b>Nesta página</b></nav></aside></div>
+      ${irmas.length ? `<div class="secao-cab"><h2>No mesmo tema</h2></div><div class="grade-analises">${irmas.map(cartaoAnalise).join('')}</div>` : ''}`;
+    $$('article [data-vivo]').forEach((el) => {
+      const i = +el.dataset.vivo;
+      el.id = 'g-' + i;
+      Graficos.montar(el, a.graficos[i].spec, { ampliar: () => abrirLightbox(itens, ordem.indexOf(i)) });
+    });
+    const indiceEl = $('.indice nav');
+    $$('article > section > h2, article .texto > h2, article .texto > h3').forEach((h, k) => {
+      const alvo = h.closest('section[id]');
+      if (!h.id) h.id = 'h-' + k;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = h.textContent;
+      b.addEventListener('click', () => (alvo && alvo.querySelector('h2') === h && alvo.id !== 's-texto' ? alvo : h).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      indiceEl.appendChild(b);
+    });
+    $$('details.dobra', main).forEach((d) => d.addEventListener('toggle', () => {
+      const el = $('[data-tabela]', d);
+      if (!d.open || !el || el.dataset.feito) return;
+      el.dataset.feito = '1';
       const t = a.tabelas[+el.dataset.tabela];
       tabelaInterativa(el, { colunas: t.colunas, linhas: t.linhas, nomeArquivo: t.arq.replace(/\.csv$/i, ''), porPagina: 20 });
-    });
-    const itens = ordem.map((i) => itemLightbox({ a, g: a.graficos[i] }));
+    }));
     $$('[data-g]').forEach((b) => b.addEventListener('click', () => abrirLightbox(itens, ordem.indexOf(+b.dataset.g))));
-    ligarSaltos();
   }
+
   function ligarSaltos() {
     $$('[data-salto]').forEach((b) => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.salto); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   }
@@ -687,7 +684,7 @@
     titulo('Gráficos');
     const tema = params.get('tema') || '';
     main.innerHTML = `<h1>Gráficos</h1>
-      <p class="lead">Todos os ${TODOS_GRAFICOS.length} gráficos das análises, num lugar só. Clique para ampliar e use as setas (ou arraste no celular) para passar de um para o outro.</p>
+      <p class="lead">Os ${TODOS_GRAFICOS.length} gráficos das pesquisas. Abra um para tocar nos valores, ver a tabela ou baixar, e use as setas para passar ao próximo.</p>
       ${chipsTemas(tema, '#/graficos')}
       <div class="filtros"><input class="filtro-texto" type="search" placeholder="Filtrar gráficos por palavra…" aria-label="Filtrar gráficos"></div>
       <div id="galerias"></div>`;
@@ -700,7 +697,7 @@
         if (it.a !== atual) {
           if (atual) html += '</div>';
           atual = it.a;
-          html += `<div class="galeria-cab"><h2>${esc(it.a.titulo)}</h2><span class="cinza pequeno">${fmtData(it.a.data)}</span><a href="#/analise/${encodeURIComponent(it.a.slug)}">abrir a análise →</a></div><div class="galeria">`;
+          html += `<div class="galeria-cab"><h2>${esc(it.a.titulo)}</h2><span class="cinza pequeno">${fmtData(it.a.data)}</span><a href="#/analise/${encodeURIComponent(it.a.slug)}">ler a pesquisa</a></div><div class="galeria">`;
         }
         html += miniaturaHtml(it, k++);
       });
@@ -895,7 +892,7 @@
       });
       $('#cidade-corpo').innerHTML = html || '<div class="vazio">Ainda não há números desta cidade nas bases.</div>';
       blocos.forEach(({ tab, rows, iAno, nums }, k) => {
-        const desenharGraf = (i) => { const el = $('#graf-' + k); if (el) el.innerHTML = graficoLinha(rows.map((r) => [r[iAno], r[i]]), tab.colunas[i].r); };
+        const desenharGraf = (i) => { const el = $('#graf-' + k); if (el) graficoLinha(el, rows.map((r) => [r[iAno], r[i]]), tab.colunas[i].r, blocos[k].b.fonte || blocos[k].b.titulo); };
         if (iAno >= 0 && rows.length > 1 && nums.length) {
           desenharGraf(nums[0]);
           $(`[data-bloco="${k}"]`).addEventListener('click', (e) => {
@@ -960,8 +957,8 @@
     const bases = S.bases.filter((b) => b.temas.includes(id));
     const graficos = TODOS_GRAFICOS.filter(({ a }) => a.temas.includes(id));
     main.innerHTML = `<p class="migalhas"><a href="#/">Início</a> › Temas</p>
-      <h1>${t.icone} ${esc(t.nome)}</h1><p class="lead">${esc(t.descricao || '')}</p>
-      <div class="chips">${S.temas.filter((x) => x.id !== id).map((x) => `<a class="chip" href="#/tema/${x.id}">${x.icone} ${esc(x.nome)}</a>`).join('')}</div>
+      <h1>${ic(t.id)} ${esc(t.nome)}</h1><p class="lead">${esc(t.descricao || '')}</p>
+      <div class="chips">${S.temas.filter((x) => x.id !== id).map((x) => `<a class="chip" href="#/tema/${x.id}">${ic(x.id)} ${esc(x.nome)}</a>`).join('')}</div>
       <h2>Análises <span class="cinza pequeno">${analises.length}</span></h2>
       ${analises.length ? `<div class="grade-analises">${analises.map(cartaoAnalise).join('')}</div>` : '<div class="vazio">Nenhuma análise neste tema ainda.</div>'}
       ${graficos.length ? `<h2>Gráficos <span class="cinza pequeno">${graficos.length}</span></h2><div class="galeria" id="gal">${graficos.map(miniaturaHtml).join('')}</div>` : ''}
@@ -983,9 +980,9 @@
     main.innerHTML = `<h1>${q ? `Resultados para “${esc(q)}”` : 'Busca'}</h1>
       ${caixaBusca('busca-pagina', true, 'Buscar de novo…')}
       ${res.length ? `<div class="chips" style="margin-top:18px"><a class="chip ${!tipo ? 'ativo' : ''}" href="#/busca?q=${qq}">Tudo <span class="n">${res.length}</span></a>${GRUPOS.filter(([t]) => grupos.has(t)).map(([t, r]) => `<a class="chip ${tipo === t ? 'ativo' : ''}" href="#/busca?q=${qq}&tipo=${t}">${r} <span class="n">${grupos.get(t).length}</span></a>`).join('')}</div>` : ''}
-      ${q && !res.length ? `<div class="vazio" style="margin-top:20px">Nada encontrado para “${esc(q)}”. Tente uma palavra mais curta ou escolha um tema:<div class="chips" style="justify-content:center">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${t.icone} ${esc(t.nome)}</a>`).join('')}</div></div>` : ''}
+      ${q && !res.length ? `<div class="vazio" style="margin-top:20px">Nada encontrado para “${esc(q)}”. Tente uma palavra mais curta ou escolha um tema:<div class="chips" style="justify-content:center">${S.temas.map((t) => `<a class="chip" href="#/tema/${t.id}">${ic(t.id)} ${esc(t.nome)}</a>`).join('')}</div></div>` : ''}
       ${tipo ? listaResultados(lista.slice(0, 300), toks) + (lista.length > 300 ? `<p class="cinza">Mostrando 300 de ${fmtInt.format(lista.length)}. Use uma palavra a mais para afinar.</p>` : '')
-        : Array.from(grupos.entries()).map(([t, itens]) => `<div class="secao-cab"><h2>${rotuloGrupo[t]} <span class="cinza pequeno">${itens.length}</span></h2>${itens.length > 6 ? `<a href="#/busca?q=${qq}&tipo=${t}">Ver os ${itens.length} →</a>` : ''}</div>${listaResultados(itens.slice(0, 6), toks)}`).join('')}`;
+        : Array.from(grupos.entries()).map(([t, itens]) => `<div class="secao-cab"><h2>${rotuloGrupo[t]} <span class="cinza pequeno">${itens.length}</span></h2>${itens.length > 6 ? `<a href="#/busca?q=${qq}&tipo=${t}">Ver os ${itens.length}</a>` : ''}</div>${listaResultados(itens.slice(0, 6), toks)}`).join('')}`;
     const caixa = $('#busca-pagina');
     $('input', caixa).value = q;
     ligarBusca(caixa);
@@ -1064,12 +1061,15 @@
     if (partes[0] === 'analise' && tipo === 'g') {
       const a = analisePor[partes[1]];
       if (!a) return;
+      if (vivo(a.graficos[+val])) { destacar(document.getElementById('g-' + val)); voltar(); return; }
       const ordem = ordemGraficos(a);
       const fig = document.getElementById('g-' + val);
       if (fig) fig.scrollIntoView({ block: 'center' });
       abrirLightbox(ordem.map((i) => itemLightbox({ a, g: a.graficos[i] })), ordem.indexOf(+val), voltar);
     } else if (partes[0] === 'analise' && tipo === 't') {
-      destacar(document.getElementById('t-' + val));
+      const dobra = document.getElementById('t-' + val);
+      if (dobra) dobra.open = true;
+      destacar(dobra);
       voltar();
     } else if (partes[0] === 'base' && tipo === 'c') {
       destacar(document.getElementById('c-' + val));
@@ -1083,8 +1083,8 @@
   // ------------------------------------------------------------ início
   const g = S.gerado ? S.gerado.split('T') : null;
   document.getElementById('rodape').innerHTML = `<div class="rodape-dentro">
-    <span>Atualizado em ${g ? fmtData(g[0]) + ' às ' + g[1] : '-'}. O site se monta sozinho a partir das análises e bases do analista.</span>
-    <span>Todo número traz a base de onde veio e a data do dado.</span></div>`;
+    <span>Atualizado em ${g ? fmtData(g[0]) + ' às ' + g[1] : '-'}. Todo número traz a base de onde veio e a data do dado.</span>
+    <nav>${S.temas.map((t) => `<a href="#/tema/${t.id}">${esc(t.nome)}</a>`).join('')}</nav></div>`;
   if (!CID) { const l = $('.menu a[data-secao="cidades"]'); if (l) l.remove(); }
   ligarBusca($('#busca-topo'));
   window.addEventListener('hashchange', render);

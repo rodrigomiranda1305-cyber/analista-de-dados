@@ -1,0 +1,30 @@
+indicador,o_que_mede,unidade,cod_pais,ano_antes,antes,ano_hoje,hoje
+agua,pessoas com água potável básica,de cada 100 pessoas,BRA,2000,93.54,2024,100.0
+agua,pessoas com água potável básica,de cada 100 pessoas,WLD,2000,80.61,2024,91.45
+alfabetizacao,adultos que sabem ler e escrever,de cada 100 adultos,BRA,2000,86.37,2025,95.09
+alfabetizacao,adultos que sabem ler e escrever,de cada 100 adultos,WLD,2000,81.03,2025,87.89
+co2_por_pessoa,"CO2 emitido por pessoa, sem contar desmatamento",toneladas por ano,BRA,2000,2.01,2024,2.32
+co2_por_pessoa,"CO2 emitido por pessoa, sem contar desmatamento",toneladas por ano,WLD,2000,4.01,2024,4.69
+eletricidade,pessoas com energia elétrica,de cada 100 pessoas,BRA,2000,94.4,2024,99.8
+eletricidade,pessoas com energia elétrica,de cada 100 pessoas,WLD,2000,78.22,2024,91.93
+esperanca_de_vida,anos que se espera viver ao nascer,anos,BRA,2000,69.58,2024,76.02
+esperanca_de_vida,anos que se espera viver ao nascer,anos,WLD,2000,67.65,2024,73.48
+fome,pessoas que comem menos do que precisam,de cada 100 pessoas,BRA,2001,10.5,2024,2.5
+fome,pessoas que comem menos do que precisam,de cada 100 pessoas,WLD,2001,13.0,2024,8.1
+fumantes,adultos que fumam,de cada 100 adultos,BRA,2000,23.2,2024,11.9
+fumantes,adultos que fumam,de cada 100 adultos,WLD,2000,34.84,2024,20.28
+gini,"desigualdade da renda (0 = todos iguais, 100 = um só fica com tudo)",0 a 100,BRA,2001,58.4,2024,50.3
+homicidios,homicídios,por 100 mil pessoas,BRA,2000,26.07,2023,19.28
+homicidios,homicídios,por 100 mil pessoas,WLD,2000,6.85,2023,5.2
+internet,pessoas que usam internet,de cada 100 pessoas,BRA,2000,2.87,2025,84.92
+internet,pessoas que usam internet,de cada 100 pessoas,WLD,2005,15.7,2025,74.1
+mortalidade_infantil,crianças que morrem antes dos 5 anos,de cada 1.000 nascidas,BRA,2000,34.4,2024,14.2
+mortalidade_infantil,crianças que morrem antes dos 5 anos,de cada 1.000 nascidas,WLD,2000,76.7,2024,37.4
+mortalidade_materna,mulheres que morrem na gravidez ou parto,por 100 mil nascimentos,BRA,2000,69.0,2023,67.0
+mortalidade_materna,mulheres que morrem na gravidez ou parto,por 100 mil nascimentos,WLD,2000,328.0,2023,197.0
+pobreza_extrema,pessoas vivendo com menos de US$ 3 por dia (poder de compra de 2021),de cada 100 pessoas,BRA,2001,17.5,2024,3.0
+pobreza_extrema,pessoas vivendo com menos de US$ 3 por dia (poder de compra de 2021),de cada 100 pessoas,WLD,2000,36.2,2024,10.1
+renda_por_pessoa,"PIB por pessoa, com poder de compra igualado entre países",dólares de 2021 por ano,BRA,2000,14005.35,2025,20024.7
+renda_por_pessoa,"PIB por pessoa, com poder de compra igualado entre países",dólares de 2021 por ano,WLD,2000,12775.59,2025,21967.56
+suicidios,suicídios,por 100 mil pessoas,BRA,2000,4.23,2021,7.59
+suicidios,suicídios,por 100 mil pessoas,WLD,2000,12.51,2021,9.13

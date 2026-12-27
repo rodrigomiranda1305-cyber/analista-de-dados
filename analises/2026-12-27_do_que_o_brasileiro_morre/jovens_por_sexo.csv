@@ -1,0 +1,48 @@
+sexo,causa,mortes,de_100
+Homem,Homicídio,18256,37.1
+Homem,Trânsito,8294,16.9
+Homem,Suicídio,3233,6.6
+Homem,"Violenta, sem saber se foi crime ou acidente",3080,6.3
+Homem,Outros acidentes,2758,5.6
+Homem,Outras doenças,2452,5.0
+Homem,Causa não identificada,1998,4.1
+Homem,Câncer,1803,3.7
+Homem,Outras infecções,1146,2.3
+Homem,Outras do coração e da circulação,910,1.9
+Homem,Aids,852,1.7
+Homem,"Fígado, estômago e intestino",769,1.6
+Homem,Pneumonia e gripe,767,1.6
+Homem,Infarto,551,1.1
+Homem,Outras da respiração,469,1.0
+Homem,Derrame (AVC),375,0.8
+Homem,Queda,338,0.7
+Homem,Rins e vias urinárias,287,0.6
+Homem,Diabetes,278,0.6
+Homem,Problemas de nascimento,277,0.6
+Homem,"Pulmão (enfisema, bronquite, asma)",127,0.3
+Homem,Pressão alta,94,0.2
+Homem,Covid,29,0.1
+Mulher,Outras doenças,1684,12.1
+Mulher,Trânsito,1628,11.7
+Mulher,Câncer,1606,11.5
+Mulher,Homicídio,1240,8.9
+Mulher,Suicídio,947,6.8
+Mulher,Outras infecções,783,5.6
+Mulher,Causa não identificada,737,5.3
+Mulher,Gravidez e parto,700,5.0
+Mulher,Outras do coração e da circulação,556,4.0
+Mulher,"Fígado, estômago e intestino",501,3.6
+Mulher,"Violenta, sem saber se foi crime ou acidente",486,3.5
+Mulher,Pneumonia e gripe,474,3.4
+Mulher,Outros acidentes,436,3.1
+Mulher,Rins e vias urinárias,338,2.4
+Mulher,Diabetes,326,2.3
+Mulher,Derrame (AVC),293,2.1
+Mulher,Aids,278,2.0
+Mulher,Outras da respiração,275,2.0
+Mulher,Problemas de nascimento,235,1.7
+Mulher,Infarto,162,1.2
+Mulher,"Pulmão (enfisema, bronquite, asma)",105,0.8
+Mulher,Pressão alta,49,0.4
+Mulher,Queda,43,0.3
+Mulher,Covid,32,0.2

@@ -1,0 +1,170 @@
+idade,causa,mortes,de_100
+1. Menos de 1 ano,Problemas de nascimento,23281,78.0
+1. Menos de 1 ano,Outras infecções,1218,4.1
+1. Menos de 1 ano,Outras da respiração,864,2.9
+1. Menos de 1 ano,Outras doenças,847,2.8
+1. Menos de 1 ano,Outros acidentes,839,2.8
+1. Menos de 1 ano,Pneumonia e gripe,787,2.6
+1. Menos de 1 ano,Causa não identificada,701,2.3
+1. Menos de 1 ano,"Fígado, estômago e intestino",313,1.0
+1. Menos de 1 ano,Outras do coração e da circulação,255,0.9
+1. Menos de 1 ano,Rins e vias urinárias,137,0.5
+1. Menos de 1 ano,"Violenta, sem saber se foi crime ou acidente",137,0.5
+1. Menos de 1 ano,Homicídio,92,0.3
+1. Menos de 1 ano,Câncer,85,0.3
+1. Menos de 1 ano,Covid,81,0.3
+1. Menos de 1 ano,Trânsito,61,0.2
+1. Menos de 1 ano,Derrame (AVC),45,0.2
+1. Menos de 1 ano,Queda,34,0.1
+1. Menos de 1 ano,Infarto,22,0.1
+1. Menos de 1 ano,"Pulmão (enfisema, bronquite, asma)",15,0.1
+1. Menos de 1 ano,Diabetes,13,0.0
+1. Menos de 1 ano,Pressão alta,8,0.0
+1. Menos de 1 ano,Aids,7,0.0
+1. Menos de 1 ano,Alzheimer e demências,1,0.0
+2. 1 a 14 anos,Outras doenças,2368,18.1
+2. 1 a 14 anos,Câncer,1481,11.3
+2. 1 a 14 anos,Outros acidentes,1453,11.1
+2. 1 a 14 anos,Pneumonia e gripe,1243,9.5
+2. 1 a 14 anos,Problemas de nascimento,1125,8.6
+2. 1 a 14 anos,Outras infecções,1034,7.9
+2. 1 a 14 anos,Trânsito,840,6.4
+2. 1 a 14 anos,Causa não identificada,678,5.2
+2. 1 a 14 anos,Outras da respiração,443,3.4
+2. 1 a 14 anos,"Fígado, estômago e intestino",391,3.0
+2. 1 a 14 anos,Homicídio,385,2.9
+2. 1 a 14 anos,Outras do coração e da circulação,369,2.8
+2. 1 a 14 anos,"Violenta, sem saber se foi crime ou acidente",310,2.4
+2. 1 a 14 anos,Rins e vias urinárias,207,1.6
+2. 1 a 14 anos,Derrame (AVC),172,1.3
+2. 1 a 14 anos,Suicídio,157,1.2
+2. 1 a 14 anos,"Pulmão (enfisema, bronquite, asma)",130,1.0
+2. 1 a 14 anos,Covid,81,0.6
+2. 1 a 14 anos,Queda,81,0.6
+2. 1 a 14 anos,Diabetes,53,0.4
+2. 1 a 14 anos,Infarto,29,0.2
+2. 1 a 14 anos,Aids,17,0.1
+2. 1 a 14 anos,Pressão alta,11,0.1
+2. 1 a 14 anos,Gravidez e parto,9,0.1
+3. 15 a 29 anos,Homicídio,19499,30.9
+3. 15 a 29 anos,Trânsito,9922,15.7
+3. 15 a 29 anos,Suicídio,4180,6.6
+3. 15 a 29 anos,Outras doenças,4136,6.6
+3. 15 a 29 anos,"Violenta, sem saber se foi crime ou acidente",3567,5.7
+3. 15 a 29 anos,Câncer,3409,5.4
+3. 15 a 29 anos,Outros acidentes,3194,5.1
+3. 15 a 29 anos,Causa não identificada,2735,4.3
+3. 15 a 29 anos,Outras infecções,1930,3.1
+3. 15 a 29 anos,Outras do coração e da circulação,1466,2.3
+3. 15 a 29 anos,"Fígado, estômago e intestino",1270,2.0
+3. 15 a 29 anos,Pneumonia e gripe,1242,2.0
+3. 15 a 29 anos,Aids,1130,1.8
+3. 15 a 29 anos,Outras da respiração,744,1.2
+3. 15 a 29 anos,Infarto,713,1.1
+3. 15 a 29 anos,Gravidez e parto,700,1.1
+3. 15 a 29 anos,Derrame (AVC),668,1.1
+3. 15 a 29 anos,Rins e vias urinárias,625,1.0
+3. 15 a 29 anos,Diabetes,604,1.0
+3. 15 a 29 anos,Problemas de nascimento,512,0.8
+3. 15 a 29 anos,Queda,381,0.6
+3. 15 a 29 anos,"Pulmão (enfisema, bronquite, asma)",232,0.4
+3. 15 a 29 anos,Pressão alta,143,0.2
+3. 15 a 29 anos,Covid,61,0.1
+4. 30 a 44 anos,Câncer,14471,13.1
+4. 30 a 44 anos,Homicídio,14185,12.9
+4. 30 a 44 anos,Trânsito,10246,9.3
+4. 30 a 44 anos,Outras doenças,8557,7.8
+4. 30 a 44 anos,Causa não identificada,6763,6.1
+4. 30 a 44 anos,"Fígado, estômago e intestino",6240,5.7
+4. 30 a 44 anos,Outras do coração e da circulação,5529,5.0
+4. 30 a 44 anos,Suicídio,5099,4.6
+4. 30 a 44 anos,Infarto,4993,4.5
+4. 30 a 44 anos,Outras infecções,4293,3.9
+4. 30 a 44 anos,"Violenta, sem saber se foi crime ou acidente",4252,3.9
+4. 30 a 44 anos,Outros acidentes,4155,3.8
+4. 30 a 44 anos,Derrame (AVC),3681,3.3
+4. 30 a 44 anos,Aids,3555,3.2
+4. 30 a 44 anos,Pneumonia e gripe,3295,3.0
+4. 30 a 44 anos,Diabetes,2245,2.0
+4. 30 a 44 anos,Rins e vias urinárias,1930,1.8
+4. 30 a 44 anos,Outras da respiração,1737,1.6
+4. 30 a 44 anos,Pressão alta,1528,1.4
+4. 30 a 44 anos,Queda,1121,1.0
+4. 30 a 44 anos,Gravidez e parto,823,0.7
+4. 30 a 44 anos,"Pulmão (enfisema, bronquite, asma)",762,0.7
+4. 30 a 44 anos,Problemas de nascimento,393,0.4
+4. 30 a 44 anos,Covid,203,0.2
+4. 30 a 44 anos,Alzheimer e demências,14,0.0
+5. 45 a 59 anos,Câncer,48107,21.8
+5. 45 a 59 anos,Infarto,20196,9.2
+5. 45 a 59 anos,"Fígado, estômago e intestino",16539,7.5
+5. 45 a 59 anos,Outras doenças,16359,7.4
+5. 45 a 59 anos,Outras do coração e da circulação,14527,6.6
+5. 45 a 59 anos,Derrame (AVC),13278,6.0
+5. 45 a 59 anos,Causa não identificada,11974,5.4
+5. 45 a 59 anos,Diabetes,9380,4.3
+5. 45 a 59 anos,Pneumonia e gripe,8951,4.1
+5. 45 a 59 anos,Outras infecções,8731,4.0
+5. 45 a 59 anos,Trânsito,8171,3.7
+5. 45 a 59 anos,Pressão alta,6979,3.2
+5. 45 a 59 anos,Rins e vias urinárias,5505,2.5
+5. 45 a 59 anos,Homicídio,5312,2.4
+5. 45 a 59 anos,Outros acidentes,4246,1.9
+5. 45 a 59 anos,"Pulmão (enfisema, bronquite, asma)",3959,1.8
+5. 45 a 59 anos,Outras da respiração,3902,1.8
+5. 45 a 59 anos,"Violenta, sem saber se foi crime ou acidente",3803,1.7
+5. 45 a 59 anos,Suicídio,3796,1.7
+5. 45 a 59 anos,Aids,3316,1.5
+5. 45 a 59 anos,Queda,2411,1.1
+5. 45 a 59 anos,Covid,552,0.3
+5. 45 a 59 anos,Problemas de nascimento,432,0.2
+5. 45 a 59 anos,Alzheimer e demências,161,0.1
+5. 45 a 59 anos,Gravidez e parto,21,0.0
+6. 60 a 74 anos,Câncer,102408,23.5
+6. 60 a 74 anos,Infarto,44873,10.3
+6. 60 a 74 anos,Derrame (AVC),32899,7.5
+6. 60 a 74 anos,Outras do coração e da circulação,32719,7.5
+6. 60 a 74 anos,"Fígado, estômago e intestino",26379,6.0
+6. 60 a 74 anos,Diabetes,25258,5.8
+6. 60 a 74 anos,Outras doenças,24356,5.6
+6. 60 a 74 anos,Pneumonia e gripe,23036,5.3
+6. 60 a 74 anos,"Pulmão (enfisema, bronquite, asma)",18840,4.3
+6. 60 a 74 anos,Causa não identificada,18636,4.3
+6. 60 a 74 anos,Pressão alta,18061,4.1
+6. 60 a 74 anos,Outras infecções,16600,3.8
+6. 60 a 74 anos,Rins e vias urinárias,15507,3.6
+6. 60 a 74 anos,Outras da respiração,8865,2.0
+6. 60 a 74 anos,Trânsito,5240,1.2
+6. 60 a 74 anos,Outros acidentes,4386,1.0
+6. 60 a 74 anos,Queda,4334,1.0
+6. 60 a 74 anos,Alzheimer e demências,3675,0.8
+6. 60 a 74 anos,"Violenta, sem saber se foi crime ou acidente",3264,0.7
+6. 60 a 74 anos,Suicídio,2095,0.5
+6. 60 a 74 anos,Homicídio,1568,0.4
+6. 60 a 74 anos,Aids,1526,0.3
+6. 60 a 74 anos,Covid,1424,0.3
+6. 60 a 74 anos,Problemas de nascimento,387,0.1
+7. 75 anos ou mais,Câncer,86993,13.3
+7. 75 anos ou mais,Pneumonia e gripe,63124,9.7
+7. 75 anos ou mais,Outras do coração e da circulação,54734,8.4
+7. 75 anos ou mais,Derrame (AVC),54391,8.3
+7. 75 anos ou mais,Infarto,47998,7.4
+7. 75 anos ou mais,Rins e vias urinárias,38376,5.9
+7. 75 anos ou mais,Outras doenças,37185,5.7
+7. 75 anos ou mais,Pressão alta,37139,5.7
+7. 75 anos ou mais,"Pulmão (enfisema, bronquite, asma)",32953,5.1
+7. 75 anos ou mais,Diabetes,32859,5.0
+7. 75 anos ou mais,Alzheimer e demências,32675,5.0
+7. 75 anos ou mais,Causa não identificada,30471,4.7
+7. 75 anos ou mais,"Fígado, estômago e intestino",29760,4.6
+7. 75 anos ou mais,Outras infecções,26255,4.0
+7. 75 anos ou mais,Outras da respiração,19380,3.0
+7. 75 anos ou mais,Queda,11355,1.7
+7. 75 anos ou mais,Outros acidentes,6099,0.9
+7. 75 anos ou mais,"Violenta, sem saber se foi crime ou acidente",4155,0.6
+7. 75 anos ou mais,Covid,3187,0.5
+7. 75 anos ou mais,Trânsito,1801,0.3
+7. 75 anos ou mais,Suicídio,713,0.1
+7. 75 anos ou mais,Homicídio,371,0.1
+7. 75 anos ou mais,Aids,330,0.1
+7. 75 anos ou mais,Problemas de nascimento,229,0.0

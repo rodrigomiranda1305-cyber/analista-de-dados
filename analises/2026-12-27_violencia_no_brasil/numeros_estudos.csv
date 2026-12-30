@@ -1,10 +1,12 @@
 o_que_mede,valor,unidade,ano,fonte,link,conferido_no_documento_original
 Mortes violentas em 2025,40775,mortes,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
-Mudança contra 2024,-8.2,%,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
+Mudança da taxa por habitante contra 2024,-8.2,%,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
 Vítimas homens,90.8,de cada 100,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
 Vítimas negras (pretas e pardas),79.7,de cada 100,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
 Mudança no feminicídio,4.0,%,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
 Golpes registrados,2261055,casos,2025,Anuário Brasileiro de Segurança Pública 2026,https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026-infografico.pdf,sim
-Acham que o crime aumentou em 12 meses,58,de cada 100,2025,"Datafolha, pela imprensa",https://portal6.com.br/2025/04/12/datafolha-58-dos-brasileiros-veem-aumento-da-criminalidade-nos-ultimos-12-meses/,"não, só imprensa"
+Acham que o crime aumentou na sua cidade em 12 meses,58,de cada 100,2025,"Datafolha, pela imprensa",https://portal6.com.br/2025/04/12/datafolha-58-dos-brasileiros-veem-aumento-da-criminalidade-nos-ultimos-12-meses/,"não, só imprensa"
 Acham que o crime diminuiu,15,de cada 100,2025,"Datafolha, pela imprensa",https://portal6.com.br/2025/04/12/datafolha-58-dos-brasileiros-veem-aumento-da-criminalidade-nos-ultimos-12-meses/,"não, só imprensa"
-Homicídios esclarecidos,47,de cada 100,2026,"Instituto Sou da Paz, Onde Mora a Impunidade",https://lp.soudapaz.org/onde-mora-a-impunidade,"não, só resumo"
+Homicídios de 2024 que foram esclarecidos,47,de cada 100,2024,"Instituto Sou da Paz, Onde Mora a Impunidade",https://lp.soudapaz.org/onde-mora-a-impunidade,"não, só resumo"
+"Homicídios escondidos entre as mortes sem definição, estimativa",7083,mortes,2024,"Ipea, Atlas da Violência 2026",https://www.ipea.gov.br/portal/categorias/45-todas-as-noticias/noticias/16394-atlas-da-violencia-brasil-registrou-42-590-homicidios-em-2024-menor-resultado-da-serie-historica-mas-subnotificacao-preocupa,"não, só notícia do Ipea"
+"São Paulo: homicídio por 100 mil somando os escondidos, estimativa",12.8,por 100 mil,2024,"Ipea, Atlas da Violência 2026, pela imprensa",https://www.correiobraziliense.com.br/mundo/2026/05/7428071-sao-paulo-e-campeao-de-homicidios-ocultos-apesar-de-ter-a-menor-taxa-do-pais-segundo-atlas-da-violencia.html,"não, só imprensa"

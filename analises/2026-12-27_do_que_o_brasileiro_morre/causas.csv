@@ -1,26 +1,26 @@
-causa,mortes_2004,mortes_2014,mortes_2024,de_100_mortes_2024
-Câncer,139135,198308,256972,16.8
-Infarto,86791,107916,118884,7.8
-Outras do coração e da circulação,76972,87303,109642,7.2
-Derrame (AVC),90930,99289,105155,6.9
-Pneumonia e gripe,37607,71300,101732,6.7
-Outras doenças,43614,62275,93835,6.1
-"Fígado, estômago e intestino",48661,62763,80928,5.3
-Causa não identificada,126922,71191,72457,4.7
-Diabetes,39251,57882,70415,4.6
-Pressão alta,30850,45776,63874,4.2
-Rins e vias urinárias,17094,32510,62296,4.1
-Outras infecções,35047,39598,60098,3.9
-"Pulmão (enfisema, bronquite, asma)",38438,42222,56898,3.7
-Homicídio,48909,60474,41792,2.7
-Alzheimer e demências,5255,18244,36530,2.4
-Trânsito,35105,43780,36403,2.4
-Outras da respiração,26123,25523,35961,2.4
-Problemas de nascimento,41221,33532,26411,1.7
-Outros acidentes,17225,19240,24474,1.6
-"Violenta, sem saber se foi crime ou acidente",11597,9468,19786,1.3
-Queda,6617,13327,19734,1.3
-Suicídio,8017,10653,16061,1.1
-Aids,11020,12575,9889,0.6
-Covid,,1,5589,0.4
-Gravidez e parto,1672,1889,1553,0.1
+causa,mortes_2004,mortes_2014,mortes_2025,de_100_mortes_2025
+Câncer,139135,198308,264867,17.2
+Infarto,86791,107916,117568,7.6
+Outras do coração e da circulação,76972,87303,108502,7.1
+Derrame (AVC),90930,99289,107472,7.0
+Pneumonia e gripe,37607,71300,104314,6.8
+Outras doenças,43614,62275,97611,6.3
+"Fígado, estômago e intestino",48661,62763,83785,5.4
+Diabetes,39251,57882,73126,4.8
+Pressão alta,30850,45776,66765,4.3
+Causa não identificada,126922,71191,65622,4.3
+Rins e vias urinárias,17094,32510,64385,4.2
+"Pulmão (enfisema, bronquite, asma)",38438,42222,57846,3.8
+Outras infecções,35047,39598,52116,3.4
+Alzheimer e demências,5255,18244,38510,2.5
+Homicídio,48909,60474,38219,2.5
+Trânsito,35105,43780,37605,2.4
+Outras da respiração,26123,25523,36586,2.4
+Problemas de nascimento,41221,33532,26805,1.7
+Outros acidentes,17225,19240,24645,1.6
+Queda,6617,13327,21342,1.4
+"Violenta, sem saber se foi crime ou acidente",11597,9468,19174,1.2
+Suicídio,8017,10653,16819,1.1
+Aids,11020,12575,9598,0.6
+Covid,,1,2596,0.2
+Gravidez e parto,1672,1889,1519,0.1

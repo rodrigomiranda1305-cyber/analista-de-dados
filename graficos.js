@@ -1,5 +1,6 @@
 /* Motor de gráficos do site: desenha em SVG, no navegador, a partir do graficos.json de cada análise.
-   Tipos: barras, halteres, empilhadas, linhas, pontos, mapa, blocos e calculadora. Edite aqui, não em site/. */
+   Tipos: barras, linhas e calculadora. Só barras e linhas, de propósito: o dono do site pediu gráfico simples de ler.
+   Edite aqui, não em site/. */
 (function () {
   'use strict';
   const COR = { azul: '#257de0', laranja: '#f47230', verde: '#00a07f', roxo: '#8a5cd6', rosa: '#c2417c', cinza: '#aab2bd', escuro: '#12408a', claro: '#9dc8f7' };
@@ -116,51 +117,6 @@
     return { svg: g.replace(/(<rect data-d)/, frente + '$1'), H, dicas };
   }
 
-  // ------------------------------------------------------------ dois pontos por linha
-  function halteres(s, W) {
-    const S = nomesSeries(s), itens = s.itens, tam = 14, L = colunaRotulos(itens, W, tam), f = s.formato;
-    const todos = itens.flatMap((it) => it.v), a = Math.min(...todos), b = Math.max(...todos), folga = Math.max(largura(fmt(a, f), 13, 700), largura(fmt(b, f), 13, 700)) + 18;
-    const px = (v) => L.larg + folga + ((v - a) / ((b - a) || 1)) * (W - L.larg - 2 * folga);
-    let y = 4, g = '', dicas = [];
-    itens.forEach((it, i) => {
-      const acima = L.estreito ? L.linhas[i].length * tam * 1.25 + 4 : 0, alt = Math.max(22, L.estreito ? 0 : L.linhas[i].length * tam * 1.25), yc = y + acima + alt / 2;
-      g += rotulo(it, L, i, y, alt, tam);
-      const [va, vb] = it.v, c0 = cor((S[0] || {}).cor, 0), c1 = cor((S[1] || {}).cor, 1), esq = va <= vb;
-      g += `<line x1="${n1(px(va))}" x2="${n1(px(vb))}" y1="${n1(yc)}" y2="${n1(yc)}" stroke="#cfd6df" stroke-width="3"/>`;
-      g += `<circle cx="${n1(px(vb))}" cy="${n1(yc)}" r="7" fill="${c1}" stroke="#fff" stroke-width="2"/><circle cx="${n1(px(va))}" cy="${n1(yc)}" r="7" fill="${c0}" stroke="#fff" stroke-width="2"/>`;
-      g += txt(px(va) + (esq ? -12 : 12), yc + 4.6, fmt(va, f), { tam: 13, peso: 700, anc: esq ? 'end' : 'start' }) + txt(px(vb) + (esq ? 12 : -12), yc + 4.6, fmt(vb, f), { tam: 13, peso: 700, cor: SUB, anc: esq ? 'start' : 'end' });
-      dicas.push(dica(it.r.replace(/\n/g, ' '), [[c0, S[0].nome, fmt(va, f)], [c1, S[1].nome, fmt(vb, f)]].concat(it.info ? [['', it.info, '']] : [])));
-      g += `<rect data-d="${i}" x="0" y="${n1(y - 4)}" width="${W}" height="${n1(acima + alt + 8)}" fill="transparent"/>`;
-      y += acima + alt + (L.estreito ? 12 : 9);
-    });
-    return { svg: g, H: y, dicas };
-  }
-
-  // ------------------------------------------------------------ partes de um todo
-  function empilhadas(s, W, est) {
-    const S = nomesSeries(s), usa = S.map((_, i) => i).filter((i) => !est.fora.has(i)), itens = s.itens, tam = 14, L = colunaRotulos(itens, W, tam), f = s.formato;
-    const soma = (it) => usa.reduce((t, k) => t + (it.v[k] || 0), 0), mx = s.cheia ? 0 : Math.max(...itens.map(soma));
-    let y = 4, g = '', dicas = [];
-    itens.forEach((it, i) => {
-      const acima = L.estreito ? L.linhas[i].length * tam * 1.25 + 5 : 0, alt = Math.max(30, L.estreito ? 0 : L.linhas[i].length * tam * 1.25), total = s.cheia ? soma(it) : mx;
-      g += rotulo(it, L, i, y, alt, tam);
-      let x = L.larg;
-      usa.forEach((k) => {
-        const v = it.v[k] || 0, w = (v / (total || 1)) * (W - L.larg), c = cor(S[k].cor, k);
-        if (w > 0.5) {
-          g += `<rect x="${n1(x)}" y="${n1(y + acima + (alt - 30) / 2)}" width="${n1(Math.max(1, w - 2))}" height="30" rx="2" fill="${c}"/>`;
-          const t = fmt(v, f);
-          if (w > largura(t, 13, 700) + 8) g += txt(x + (w - 2) / 2, y + acima + (alt - 30) / 2 + 20, t, { tam: 13, peso: 700, anc: 'middle', cor: ['cinza', 'claro'].includes(S[k].cor) || k === 1 && !S[k].cor ? TINTA : '#fff' });
-        }
-        x += w;
-      });
-      dicas.push(dica(it.r.replace(/\n/g, ' '), usa.map((k) => [cor(S[k].cor, k), S[k].nome, fmt(it.v[k], f)])));
-      g += `<rect data-d="${i}" x="0" y="${n1(y - 4)}" width="${W}" height="${n1(acima + alt + 8)}" fill="transparent"/>`;
-      y += acima + alt + 14;
-    });
-    return { svg: g, H: y, dicas };
-  }
-
   // ------------------------------------------------------------ linhas no tempo
   const rotX = (s, i) => (s.xr ? s.xr[i] : String(s.x[i]));
   function linhas(s, W, est, op) {
@@ -224,100 +180,7 @@
     };
   }
 
-  // ------------------------------------------------------------ nuvem de pontos
-  function pontos(s, W, est, op) {
-    const H = op.alto ? Math.max(360, op.alto) : W < 560 ? 380 : 470, ex = s.eixoX, ey = s.eixoY, lx = (v) => (ex.log ? Math.log10(v) : v);
-    const X = s.pontos.map((p) => lx(p.x)), Y = s.pontos.map((p) => p.y);
-    let a = ex.min != null ? lx(ex.min) : Math.min(...X), b = ex.max != null ? lx(ex.max) : Math.max(...X), c = ey.min != null ? ey.min : Math.min(...Y), d = ey.max != null ? ey.max : Math.max(...Y);
-    const marks = passos(c, d, 5), esq = Math.max(...marks.map((v) => largura(fmt(v, ey.formato), 12))) + 10, topo = 34, base = H - 48;
-    const px = (v) => esq + ((lx(v) - a) / (b - a)) * (W - esq - 16), py = (v) => base - ((v - c) / (d - c)) * (base - topo);
-    let g = txt(0, 14, ey.titulo, { tam: 12.5, cor: SUB }) + txt(W - 4, H - 6, ex.titulo + (ex.log && largura(ex.titulo, 12.5) + 160 < W ? ' (cada traço multiplica)' : '') + ' →', { tam: 12.5, cor: SUB, anc: 'end' });
-    marks.forEach((v) => { g += `<line x1="${n1(esq)}" x2="${W - 8}" y1="${n1(py(v))}" y2="${n1(py(v))}" stroke="${GRADE}"/>` + txt(esq - 8, py(v) + 4, fmt(v, ey.formato), { tam: 12, cor: SUB, anc: 'end' }); });
-    (ex.marcas || passos(a, b, 5)).forEach((v) => { if (lx(v) >= a - 1e-9 && lx(v) <= b + 1e-9) g += txt(px(v), base + 18, fmt(v, ex.formato), { tam: 12, cor: SUB, anc: 'middle' }); });
-    if (s.tendencia) { const [m, k] = s.tendencia, y0 = m * a + k, y1 = m * b + k; g += `<line x1="${n1(esq)}" x2="${W - 16}" y1="${n1(py(y0))}" y2="${n1(py(y1))}" stroke="${COR.cinza}" stroke-width="2" stroke-dasharray="6 5"/>`; }
-    const ordem = s.pontos.map((p, i) => i).sort((p, q) => (s.pontos[p].nome ? 1 : 0) - (s.pontos[q].nome ? 1 : 0));
-    const usados = [];
-    ordem.forEach((i) => { const p = s.pontos[i]; g += `<circle data-d="${i}" cx="${n1(px(p.x))}" cy="${n1(py(p.y))}" r="${p.nome ? 7 : 5}" fill="${cor(p.cor || (p.nome ? 'azul' : 'cinza'))}" fill-opacity="${p.nome ? 1 : 0.75}" stroke="#fff" stroke-width="1.5"/>`; });
-    ordem.filter((i) => s.pontos[i].nome).sort((p, q) => (s.pontos[q].cor ? 1 : 0) - (s.pontos[p].cor ? 1 : 0)).forEach((i) => {
-      const p = s.pontos[i], t = p.r, lw = largura(t, 12.5, 700), X0 = px(p.x), Y0 = py(p.y), dirt = X0 + 11 + lw < W;
-      const cx = dirt ? X0 + 11 : X0 - 11 - lw;
-      if (usados.some((u) => Math.abs(u.y - Y0) < 14 && cx < u.x + u.w + 4 && cx + lw + 4 > u.x)) return;
-      usados.push({ x: cx, y: Y0, w: lw });
-      g += txt(cx, Y0 + 4.5, t, { tam: 12.5, peso: 700, halo: true });
-    });
-    return { svg: g, H, dicas: s.pontos.map((p) => dica(p.r, [['', ey.nome || ey.titulo, fmt(p.y, ey.formato)], ['', ex.nome || ex.titulo, fmt(p.x, ex.formato)]])), solto: true };
-  }
-
-  // ------------------------------------------------------------ mapa dos estados
-  const TONS = ['#dbeafc', '#b6d5f8', '#84b9f3', '#4a97e8', '#2370cd', '#175099', '#0e3566'];
-  const NOMES_UF = { AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul', MT: 'Mato Grosso', PA: 'Pará', PB: 'Paraíba', PE: 'Pernambuco', PI: 'Piauí', PR: 'Paraná', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RO: 'Rondônia', RR: 'Roraima', RS: 'Rio Grande do Sul', SC: 'Santa Catarina', SE: 'Sergipe', SP: 'São Paulo', TO: 'Tocantins' };
-  function mapa(s, W, est) {
-    const M = window.MAPA_UF, q = s.quadros[est.quadro == null ? s.quadros.length - 1 : est.quadro], f = s.formato, lim = s.cortes;
-    const tom = (v) => TONS[lim.filter((k) => v >= k).length];
-    const larg = Math.min(W, 620), k = larg / M.l, H = M.a * k + 44, off = (W - larg) / 2, siglas = Object.keys(M.p);
-    let g = `<g transform="translate(${n1(off)},0) scale(${k.toFixed(4)})">`;
-    siglas.forEach((u, i) => { g += `<path data-d="${i}" d="${M.p[u]}" fill="${q.v[u] == null ? '#eef1f5' : tom(q.v[u])}" stroke="#fff" stroke-width="${n1(1.4 / k)}" stroke-linejoin="round"/>`; });
-    g += '</g>';
-    siglas.forEach((u) => {
-      if (['DF', 'SE', 'AL', 'PB', 'RN', 'ES', 'RJ', 'PE'].includes(u)) return;
-      const [x, y] = M.c[u], esc_ = lim.filter((c) => q.v[u] >= c).length;
-      g += `<g pointer-events="none">${txt(off + x * k, y * k + 1, u, { tam: 11, peso: 700, anc: 'middle', cor: esc_ > 2 ? '#fff' : TINTA })}${txt(off + x * k, y * k + 14, fmt(q.v[u], f), { tam: 11, anc: 'middle', cor: esc_ > 2 ? '#fff' : TINTA })}</g>`;
-    });
-    const w = Math.min(64, W / (lim.length + 1.2)), xL = (W - w * (lim.length + 1)) / 2, yL = H - 34;
-    for (let i = 0; i <= lim.length; i++) {
-      g += `<rect x="${n1(xL + i * w)}" y="${n1(yL)}" width="${n1(w - 2)}" height="10" fill="${TONS[i]}"/>`;
-      if (i < lim.length) g += txt(xL + (i + 1) * w - 1, yL + 24, fmt(lim[i], { casas: 0 }), { tam: 11.5, cor: SUB, anc: 'middle' });
-    }
-    const ordem = siglas.filter((u) => q.v[u] != null).sort((p, r) => q.v[r] - q.v[p]);
-    return { svg: g, H, solto: true, dicas: siglas.map((u) => dica(NOMES_UF[u], s.quadros.map((z) => ['', z.nome + ':', fmt(z.v[u], f)]).concat([['', '', `${ordem.indexOf(u) + 1}º maior em ${q.nome}`]]))) };
-  }
-
-  // ------------------------------------------------------------ blocos (área proporcional), com zoom por grupo
-  function encaixar(itens, x, y, w, h) { // divide o retângulo em blocos perto do quadrado
-    const total = itens.reduce((t, i) => t + i.v, 0), L = itens.slice().sort((a, b) => b.v - a.v), saida = [];
-    let area = (w * h) / (total || 1);
-    while (L.length) {
-      const deitado = w >= h, lado = deitado ? h : w;
-      let linha = [], soma = 0, pior = Infinity;
-      while (L.length) {
-        const s = soma + L[0].v * area, esp = s / lado, novo = Math.max(...linha.concat(L[0]).map((i) => { const c = (i.v * area) / esp; return Math.max(esp / c, c / esp); }));
-        if (novo > pior && linha.length) break;
-        pior = novo; soma = s; linha.push(L.shift());
-      }
-      const esp = soma / lado;
-      let p = deitado ? y : x;
-      linha.forEach((i) => { const c = (i.v * area) / esp; saida.push(Object.assign({ item: i }, deitado ? { x, y: p, w: esp, h: c } : { x: p, y, w: c, h: esp })); p += c; });
-      if (deitado) { x += esp; w -= esp; } else { y += esp; h -= esp; }
-    }
-    return saida;
-  }
-  function blocos(s, W, est, op) {
-    const H = op.alto ? Math.max(380, op.alto) : W < 560 ? 520 : 560, f = s.formato, abre = est.grupo;
-    const grupos = abre == null ? encaixar(s.grupos.map((g, i) => ({ v: g.v, g, i })), 0, 0, W, H) : [{ item: { g: s.grupos[abre], i: abre }, x: 0, y: 0, w: W, h: H }];
-    let g = '', dicas = [];
-    grupos.forEach((b) => {
-      const gr = b.item.g, cab = b.h > 60 && b.w > 90 ? 26 : 0, tem = gr.partes && gr.partes.length;
-      const di = dicas.push(dica(gr.r, [['', '', fmt(gr.v, f)]].concat(gr.info ? [['', gr.info, '']] : []))) - 1;
-      const clica = tem && abre == null ? ` data-grupo="${b.item.i}" style="cursor:zoom-in"` : '';
-      g += `<rect data-d="${di}"${clica} x="${n1(b.x)}" y="${n1(b.y)}" width="${n1(Math.max(1, b.w - 3))}" height="${n1(Math.max(1, b.h - 3))}" fill="${tem ? '#14213a' : cor(gr.cor, b.item.i)}"/>`;
-      if (cab || (!tem && b.h > 24)) {
-        let t = gr.r + (tem ? '' : ''), larg = b.w - 14;
-        const linhasT = tem ? [t] : quebrar(t, larg, 14, 700).concat((gr.info || '').split('. ').flatMap((x) => quebrar(x, larg, 12)));
-        if (!tem && linhasT.some((l) => largura(l, 14, 700) > b.w - 6)) { /* bloco estreito: o texto fica só na dica */ } else if (tem) { while (t.length > 3 && largura(t, 13, 700) > larg) t = t.slice(0, -2); g += `<g pointer-events="none">${txt(b.x + 8, b.y + 18, t === gr.r ? t : t.trim() + '…', { tam: 13, peso: 700, cor: '#fff' })}</g>`; } else g += `<g pointer-events="none">${linhasT.slice(0, Math.floor((b.h - 8) / 18)).map((l, i) => txt(b.x + 9, b.y + 22 + i * 18, l, { tam: i ? 12 : 14, peso: i ? 400 : 700, cor: '#fff' })).join('')}</g>`;
-      }
-      if (tem) {
-        encaixar(gr.partes, b.x + 2, b.y + (cab || 2), b.w - 6, b.h - (cab || 2) - 4).forEach((p) => {
-          const it = p.item, c = cor(it.cor), clara = ['cinza', 'claro', '#f7c3a3'].includes(it.cor);
-          const dj = dicas.push(dica(it.r, [['', '', fmt(it.v, f)]].concat(it.info ? [['', it.info, '']] : []).concat([['', 'em: ' + gr.r, '']]))) - 1;
-          g += `<rect data-d="${dj}"${clica} x="${n1(p.x)}" y="${n1(p.y)}" width="${n1(Math.max(0.6, p.w - 1.5))}" height="${n1(Math.max(0.6, p.h - 1.5))}" fill="${c}"/>`;
-          const L = quebrar(it.r, p.w - 10, 12, 700), cabe = L.every((l) => largura(l, 12, 700) <= p.w - 8);
-          if (cabe && p.h > L.length * 15 + 20) g += `<g pointer-events="none">${L.map((l, i) => txt(p.x + 6, p.y + 16 + i * 15, l, { tam: 12, peso: 700, cor: clara ? TINTA : '#fff' })).join('')}${txt(p.x + 6, p.y + 16 + L.length * 15, it.curto || fmt(it.v, f), { tam: 12, cor: clara ? TINTA : '#fff' })}</g>`;
-        });
-      }
-    });
-    return { svg: g, H, dicas, solto: true };
-  }
-  const TIPOS = { barras, halteres, empilhadas, linhas, pontos, mapa, blocos };
+  const TIPOS = { barras, linhas };
 
   // ------------------------------------------------------------ calculadoras
   function calculadora(el, s) {
@@ -352,9 +215,6 @@
   function tabela(s) {
     const S = nomesSeries(s), f = s.formato, c = (v) => (v == null ? '' : fmt(v, f));
     if (s.tipo === 'linhas') return { cab: ['', ...s.linhas.map((l) => l.nome)], lin: s.x.map((x, i) => [rotX(s, i), ...s.linhas.map((l) => c(l.v[i]))]).filter((l) => l.slice(1).some(Boolean)) };
-    if (s.tipo === 'pontos') return { cab: ['', s.eixoX.nome || s.eixoX.titulo, s.eixoY.nome || s.eixoY.titulo], lin: s.pontos.slice().sort((a, b) => b.y - a.y).map((p) => [p.r, fmt(p.x, s.eixoX.formato), fmt(p.y, s.eixoY.formato)]) };
-    if (s.tipo === 'mapa') { const q = s.quadros, u = q[q.length - 1].v; return { cab: ['Estado', ...q.map((x) => x.nome)], lin: Object.keys(u).sort((a, b) => u[b] - u[a]).map((k) => [NOMES_UF[k], ...q.map((x) => c(x.v[k]))]) }; }
-    if (s.tipo === 'blocos') return { cab: ['Grupo', 'Parte', 'Tamanho', 'Detalhe'], lin: s.grupos.flatMap((g) => [[g.r, 'total', c(g.v), g.info || '']].concat((g.partes || []).map((p) => [g.r, p.r, c(p.v), p.info || '']))) };
     if (s.tipo === 'calculadora') return null;
     return { cab: ['', ...(S.length ? S.map((x) => x.nome) : ['Valor'])], lin: s.itens.map((it) => [it.r.replace(/\n/g, ' '), ...valores(it).map(c)]) };
   }
@@ -390,13 +250,11 @@
 
   function montar(el, s, op) {
     op = op || {};
-    const est = { fora: new Set(), quadro: null, grupo: null, janela: null };
+    const est = { fora: new Set(), janela: null };
     const S = s.linhas || nomesSeries(s), calc = s.tipo === 'calculadora', longa = s.tipo === 'linhas' && s.x.length > 24;
     el.classList.add('gr');
     el.innerHTML = `<div class="gr-cab"><h3>${esc(s.titulo)}</h3>${s.sub ? `<p>${esc(s.sub)}</p>` : ''}</div>
       ${S.length > 1 ? `<div class="gr-legenda">${S.map((l, i) => `<button type="button" data-serie="${i}" aria-pressed="true"><i style="background:${cor(l.cor, i)}"></i>${esc(l.nome)}</button>`).join('')}</div>` : ''}
-      ${s.quadros && s.quadros.length > 1 ? `<div class="gr-quadros">${s.quadros.map((q, i) => `<button type="button" data-quadro="${i}" class="${i === s.quadros.length - 1 ? 'ativo' : ''}">${esc(q.nome)}</button>`).join('')}</div>` : ''}
-      ${s.tipo === 'blocos' && s.grupos.some((g) => g.partes) ? '<div class="gr-quadros"><button type="button" data-voltar hidden>← Ver todos os grupos</button><span class="gr-dica">Toque num grupo para abrir</span></div>' : ''}
       <div class="gr-palco"></div>
       ${longa ? `<div class="gr-periodo"><span>De <output></output></span><div class="gr-trilho"><input type="range" aria-label="Início do período" min="0" max="${s.x.length - 1}" value="0"><input type="range" aria-label="Fim do período" min="0" max="${s.x.length - 1}" value="${s.x.length - 1}"></div><span>até <output></output></span></div>` : ''}
       <div class="gr-tabela" hidden></div>
@@ -426,12 +284,9 @@
     palco.addEventListener('pointerdown', mover);
     palco.addEventListener('pointerleave', () => { esconder(); const m = palco.querySelector('.mira'); if (m) m.style.display = 'none'; palco.querySelectorAll('.sobre').forEach((x) => x.classList.remove('sobre')); });
     el.addEventListener('click', (e) => {
-      const b = e.target.closest('button'), gr = e.target.closest('[data-grupo]');
-      if (gr) { est.grupo = +gr.dataset.grupo; el.querySelector('[data-voltar]').hidden = false; el.querySelector('.gr-dica').hidden = true; esconder(); desenhar(); return; }
+      const b = e.target.closest('button');
       if (!b) return;
       if (b.dataset.serie != null) { const i = +b.dataset.serie; if (est.fora.has(i)) est.fora.delete(i); else if (est.fora.size < S.length - 1) est.fora.add(i); b.setAttribute('aria-pressed', !est.fora.has(i)); desenhar(); }
-      if (b.dataset.quadro != null) { est.quadro = +b.dataset.quadro; el.querySelectorAll('[data-quadro]').forEach((x) => x.classList.toggle('ativo', x === b)); desenhar(); }
-      if (b.dataset.voltar != null) { est.grupo = null; b.hidden = true; el.querySelector('.gr-dica').hidden = false; desenhar(); }
       const a = b.dataset.a;
       if (a === 'ampliar') op.ampliar();
       if (a === 'imagem') baixarImagem(s, est);
@@ -464,23 +319,13 @@
       const vs = s.linhas.flatMap((l) => l.v.filter((v) => v != null)), a = s.semZero ? Math.min(...vs) : Math.min(0, ...vs), b = Math.max(...vs), x0 = s.x[0], x1 = s.x[s.x.length - 1];
       s.linhas.forEach((l, k) => { let d = '', solto = true; l.v.forEach((v, i) => { if (v == null) return; d += `${solto ? 'M' : 'L'}${n1(m + ((s.x[i] - x0) / (x1 - x0)) * (W - 2 * m))},${n1(H - m - ((v - a) / ((b - a) || 1)) * (H - 2 * m))}`; solto = false; }); g += `<path d="${d}" fill="none" stroke="${cor(l.cor, k)}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`; });
       g = `<line x1="${m}" x2="${W - m}" y1="${H - m}" y2="${H - m}" stroke="#cfd6df"/>` + g;
-    } else if (s.tipo === 'barras' || s.tipo === 'empilhadas' || s.tipo === 'halteres') {
-      const n = Math.min(s.itens.length, S.length > 1 && s.tipo === 'barras' ? 4 : 7), L = s.itens.slice(0, n), alt = (H - 2 * m) / n;
-      const vs = L.flatMap(valores).filter((v) => v != null), soma = Math.max(...L.map((it) => valores(it).reduce((t, v) => t + (v || 0), 0)));
-      const mx = s.tipo === 'empilhadas' ? soma : Math.max(...vs, 0), mn = s.tipo === 'halteres' ? Math.min(...vs) - (Math.max(...vs) - Math.min(...vs)) * 0.05 : Math.min(...vs, 0), px = (v) => m + ((v - mn) / ((mx - mn) || 1)) * (W - 2 * m);
+    } else if (s.tipo === 'barras') {
+      const n = Math.min(s.itens.length, S.length > 1 ? 4 : 7), L = s.itens.slice(0, n), alt = (H - 2 * m) / n;
+      const vs = L.flatMap(valores).filter((v) => v != null), mx = Math.max(...vs, 0), mn = Math.min(...vs, 0), px = (v) => m + ((v - mn) / ((mx - mn) || 1)) * (W - 2 * m);
       L.forEach((it, i) => {
-        const y = m + i * alt, V = valores(it);
-        if (s.tipo === 'halteres') g += `<line x1="${n1(px(V[0]))}" x2="${n1(px(V[1]))}" y1="${n1(y + alt / 2)}" y2="${n1(y + alt / 2)}" stroke="#cfd6df" stroke-width="3"/><circle cx="${n1(px(V[0]))}" cy="${n1(y + alt / 2)}" r="5.5" fill="${cor(S[0].cor, 0)}"/><circle cx="${n1(px(V[1]))}" cy="${n1(y + alt / 2)}" r="5.5" fill="${cor(S[1].cor, 1)}"/>`;
-        else if (s.tipo === 'empilhadas') { let x = m; V.forEach((v, k) => { const w = (v / soma) * (W - 2 * m); g += `<rect x="${n1(x)}" y="${n1(y + 3)}" width="${n1(Math.max(0, w - 1.5))}" height="${n1(alt - 6)}" fill="${cor(S[k].cor, k)}"/>`; x += w; }); } else { const h = (alt - 6) / V.length; V.forEach((v, k) => { if (v != null) g += barraDir(px(0), px(v), y + 3 + k * h, Math.max(2, h - 1.5), cor(it.cor && !S.length ? it.cor : (S[k] || {}).cor || (S.length ? null : s.cor), k)); }); }
+        const y = m + i * alt, V = valores(it), h = (alt - 6) / V.length;
+        V.forEach((v, k) => { if (v != null) g += barraDir(px(0), px(v), y + 3 + k * h, Math.max(2, h - 1.5), cor(it.cor && !S.length ? it.cor : (S[k] || {}).cor || (S.length ? null : s.cor), k)); });
       });
-    } else if (s.tipo === 'pontos') {
-      const lx = (v) => (s.eixoX.log ? Math.log10(v) : v), X = s.pontos.map((p) => lx(p.x)), Y = s.pontos.map((p) => p.y), a = Math.min(...X), b = Math.max(...X), c = Math.min(...Y), d = Math.max(...Y);
-      s.pontos.forEach((p) => { g += `<circle cx="${n1(m + ((lx(p.x) - a) / (b - a)) * (W - 2 * m))}" cy="${n1(H - m - ((p.y - c) / (d - c)) * (H - 2 * m))}" r="${p.nome ? 5.5 : 4}" fill="${cor(p.cor || (p.nome ? 'azul' : 'cinza'))}" fill-opacity=".85"/>`; });
-    } else if (s.tipo === 'mapa') {
-      const M = window.MAPA_UF, k = (H - 10) / M.a, q = s.quadros[s.quadros.length - 1].v;
-      g = `<g transform="translate(${n1((W - M.l * k) / 2)},5) scale(${k.toFixed(4)})">${Object.keys(M.p).map((u) => `<path d="${M.p[u]}" fill="${TONS[s.cortes.filter((c) => q[u] >= c).length]}" stroke="#fff" stroke-width="5"/>`).join('')}</g>`;
-    } else if (s.tipo === 'blocos') {
-      encaixar(s.grupos.map((x, i) => ({ v: x.v, g: x, i })), m, m, W - 2 * m, H - 2 * m).forEach((b) => { (b.item.g.partes ? encaixar(b.item.g.partes, b.x, b.y, b.w - 3, b.h - 3) : [Object.assign({}, b, { w: b.w - 2, h: b.h - 2, item: { cor: b.item.g.cor || FILA[b.item.i] } })]).forEach((p) => { g += `<rect x="${n1(p.x)}" y="${n1(p.y)}" width="${n1(Math.max(0.5, p.w - 1.2))}" height="${n1(Math.max(0.5, p.h - 1.2))}" fill="${cor(p.item.cor)}"/>`; }); });
     } else {
       g = `<rect x="70" y="22" width="180" height="106" rx="12" fill="#fff" stroke="${COR.azul}" stroke-width="3"/><rect x="86" y="38" width="148" height="24" rx="5" fill="#dbeafc"/>${[0, 1, 2, 3].map((i) => `<rect x="${86 + i * 38}" y="74" width="30" height="16" rx="4" fill="${COR.azul}" fill-opacity="${0.35 + i * 0.2}"/><rect x="${86 + i * 38}" y="98" width="30" height="16" rx="4" fill="${COR.cinza}" fill-opacity="${0.35 + i * 0.15}"/>`).join('')}`;
     }

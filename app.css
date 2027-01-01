@@ -385,14 +385,12 @@ details.dobra > .dobra-corpo { padding: 0 0 18px; }
 .gr.destaque { box-shadow: 0 0 0 6px #fff6d6; }
 .gr-cab h3 { margin: 0; font-size: 1.18rem; line-height: 1.28; }
 .gr-cab p { margin: 5px 0 0; color: var(--sub); font-size: .95rem; }
-.gr-legenda, .gr-quadros { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 0; align-items: center; }
-.gr-legenda button, .gr-quadros button, .gr-acoes button { font: inherit; font-size: .88rem; background: #fff; color: var(--tinta); border: 1px solid var(--linha-forte); border-radius: 5px; padding: 5px 10px; cursor: pointer; line-height: 1.3; }
+.gr-legenda { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 12px 0 0; align-items: center; }
+.gr-legenda button, .gr-acoes button { font: inherit; font-size: .88rem; background: #fff; color: var(--tinta); border: 1px solid var(--linha-forte); border-radius: 5px; padding: 5px 10px; cursor: pointer; line-height: 1.3; }
 .gr-legenda button { border-color: transparent; padding: 4px 8px 4px 2px; text-align: left; }
 .gr-legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 7px; vertical-align: -1px; }
 .gr-legenda button[aria-pressed=false] { color: var(--fraco); text-decoration: line-through; }
 .gr-legenda button[aria-pressed=false] i { opacity: .3; }
-.gr-quadros button.ativo { background: var(--marinho); border-color: var(--marinho); color: #fff; }
-.gr-dica { font-size: .88rem; color: var(--sub); }
 .gr-palco { margin-top: 14px; touch-action: pan-y; }
 .gr-palco svg { display: block; max-width: 100%; user-select: none; -webkit-user-select: none; }
 .gr-palco text { pointer-events: none; }
